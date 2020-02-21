@@ -12,6 +12,10 @@
 
 * [数据备份](https://github.com/mingdaocom/community/wiki/%E6%95%B0%E6%8D%AE%E5%A4%87%E4%BB%BD)
 
+## 用户协议
+
+* [使用协议](https://github.com/mingdaocom/community/wiki/%E4%BD%BF%E7%94%A8%E5%8D%8F%E8%AE%AE)
+
 ## FAQ
 
 * [部署常见问题](https://github.com/mingdaocom/community/wiki/%E9%83%A8%E7%BD%B2%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
