@@ -4,12 +4,12 @@
 
 ## 部署文档
 * [安装管理器](https://github.com/mingdaocom/private-deployment/wiki/%E5%AE%89%E8%A3%85%E7%AE%A1%E7%90%86%E5%99%A8)
+* [常用命令](https://github.com/mingdaocom/private-deployment/wiki/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4)
 * 单机模式
    * [环境搭建](https://github.com/mingdaocom/private-deployment/wiki/%E5%8D%95%E6%9C%BA%E6%A8%A1%E5%BC%8F%E7%8E%AF%E5%A2%83%E6%90%AD%E5%BB%BA)
    * [快速安装](https://github.com/mingdaocom/private-deployment/wiki/%E5%8D%95%E6%9C%BA%E6%A8%A1%E5%BC%8F%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85)
    * [版本升级](https://github.com/mingdaocom/private-deployment/wiki/%E5%8D%95%E6%9C%BA%E6%A8%A1%E5%BC%8F%E7%89%88%E6%9C%AC%E5%8D%87%E7%BA%A7)
-* [设置HTTPS](https://github.com/mingdaocom/private-deployment/wiki/%E8%AE%BE%E7%BD%AEHTTPS)
-* [常用命令](https://github.com/mingdaocom/private-deployment/wiki/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4)
+   * [设置https](https://github.com/mingdaocom/private-deployment/wiki/%E5%8D%95%E6%9C%BA%E6%A8%A1%E5%BC%8F%E8%AE%BE%E7%BD%AE-https)
 
 
 ## 系统使用文档
