@@ -15,7 +15,7 @@
 ## 其他
 
 * [使用协议](https://github.com/mingdaocom/private-deployment/wiki/%E4%BD%BF%E7%94%A8%E5%8D%8F%E8%AE%AE)
-* [技术白皮书](https://github.com/mingdaocom/private-deployment/wiki/%E6%98%8E%E9%81%93%E4%BA%91%E7%A7%81%E6%9C%89%E9%83%A8%E7%BD%B2%E7%89%88%E6%8A%80%E6%9C%AF%E7%99%BD%E7%9A%AE%E4%B9%A6)
+* [技术白皮书](https://github.com/mingdaocom/private-deployment/wiki/%E6%8A%80%E6%9C%AF%E7%99%BD%E7%9A%AE%E4%B9%A6)
 
 ## FAQ
 
