@@ -19,6 +19,7 @@
 
 ## FAQ
 
+* [如何邀请同事加入](https://github.com/mingdaocom/private-deployment/wiki/%E5%A6%82%E4%BD%95%E9%82%80%E8%AF%B7%E5%90%8C%E4%BA%8B%E5%8A%A0%E5%85%A5)
 * [部署常见问题](https://github.com/mingdaocom/private-deployment/wiki/%E9%83%A8%E7%BD%B2%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
 
 
