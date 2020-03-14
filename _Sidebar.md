@@ -15,7 +15,7 @@
 
 * [使用协议](https://github.com/mingdaocom/private-deployment/wiki/%E4%BD%BF%E7%94%A8%E5%8D%8F%E8%AE%AE)
 * [技术白皮书](https://github.com/mingdaocom/private-deployment/wiki/%E6%8A%80%E6%9C%AF%E7%99%BD%E7%9A%AE%E4%B9%A6)
-* [帮助中心](http://support.mingdao.com/)
+* [产品使用帮助中心](http://support.mingdao.com/)
 ## FAQ
 * [部署常见问题](https://github.com/mingdaocom/private-deployment/wiki/%E9%83%A8%E7%BD%B2%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
 * [如何启用发邮件功能](https://github.com/mingdaocom/private-deployment/wiki/%E5%A6%82%E4%BD%95%E5%90%AF%E7%94%A8%E5%8F%91%E9%82%AE%E4%BB%B6%E5%8A%9F%E8%83%BD)
