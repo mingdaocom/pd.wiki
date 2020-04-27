@@ -7,8 +7,8 @@
 * 单机模式
    * [快速安装](https://github.com/mingdaocom/private-deployment/wiki/%E5%8D%95%E6%9C%BA%E6%A8%A1%E5%BC%8F%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85)
    * [版本升级](https://github.com/mingdaocom/private-deployment/wiki/%E5%8D%95%E6%9C%BA%E6%A8%A1%E5%BC%8F%E7%89%88%E6%9C%AC%E5%8D%87%E7%BA%A7)
-   * [数据备份](https://github.com/mingdaocom/private-deployment/wiki/%E5%8D%95%E6%9C%BA%E6%A8%A1%E5%BC%8F%E6%95%B0%E6%8D%AE%E5%A4%87%E4%BB%BD)
    * [设置https](https://github.com/mingdaocom/private-deployment/wiki/%E5%8D%95%E6%9C%BA%E6%A8%A1%E5%BC%8F%E8%AE%BE%E7%BD%AE-https)
+   * [数据备份与还原](https://github.com/mingdaocom/private-deployment/wiki/%E5%8D%95%E6%9C%BA%E6%A8%A1%E5%BC%8F%E6%95%B0%E6%8D%AE%E5%A4%87%E4%BB%BD)
 
 ## 其他
 
