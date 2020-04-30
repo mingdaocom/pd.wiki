@@ -7,4 +7,94 @@
 
 另外明道云中的文档预览服务是单独的容器服务，默认启动在服务器的 38880 端口，所以也需要进行代理，代理配置完成后在 `/data/mingdao/script/data/mingdao/script/docker-compose.yaml` 添加文档预览访问地址的环境变量 `ENV_MINGDAO_DOCURL`，如下图：
 
-![image](https://user-images.githubusercontent.com/7261408/80584932-0933fd00-8a45-11ea-96d2-707f85ab4906.png)
+![image](https://user-images.githubusercontent.com/7261408/80687003-34c5ee80-8afc-11ea-9d25-c7f9edc2f205.png)
+
+
+nginx 配置参考如下:
+
+**mdy.domain.com.conf**
+```
+upstream mdy {
+    server 服务器IP:8880;
+}
+
+server {
+    listen 80;
+    server_name mdy.domain.com;
+    rewrite ^(.*)$  https://$host$1 permanent;
+}
+
+server {
+    listen 443;
+    server_name mdy.domain.com;
+    access_log /data/logs/weblogs/mdy.domain.com.log main;
+    error_log /data/logs/weblogs/mdy.domain.com.error.log;
+
+    ssl          on;
+    ssl_certificate         /etc/letsencrypt/live/domain.com/fullchain.pem;
+    ssl_certificate_key     /etc/letsencrypt/live/domain.com/privkey.pem;
+    underscores_in_headers on;
+
+    location / {
+        proxy_pass http://mdy;
+    }
+
+    # IM 需要
+    location ^~/mds2 {
+        proxy_set_header Host $http_host;
+        proxy_hide_header X-Powered-By;
+        proxy_set_header X-NginX-Proxy true;
+        proxy_pass http://mdy;
+        proxy_redirect off;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection upgrade;
+    }
+}
+```
+
+**mdydoc.domain.com.conf**
+```
+upstream mdydoc {
+    server 服务器IP:38880;
+}
+
+server {
+    listen 80;
+    server_name mdydoc.domain.com;
+    rewrite ^(.*)$  https://$host$1 permanent;
+}
+
+server {
+    listen 443;
+    server_name mdydoc.domain.com;
+    access_log /data/logs/weblogs/mdydoc.domain.com.log main;
+    error_log /data/logs/weblogs/mdydoc.domain.com.error.log;
+
+    ssl          on;
+    ssl_certificate         /etc/letsencrypt/live/domain.com/fullchain.pem;
+    ssl_certificate_key     /etc/letsencrypt/live/domain.com/privkey.pem;
+    underscores_in_headers on;
+
+    location / {
+        proxy_pass http://mdydoc;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # 预览需要
+    location ~ .*/websocket {
+        proxy_set_header Host $http_host;
+        proxy_hide_header X-Powered-By;
+        proxy_set_header X-NginX-Proxy true;
+        proxy_pass http://mdydoc;
+        proxy_redirect off;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection upgrade;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
+
+
+
