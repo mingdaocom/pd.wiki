@@ -5,6 +5,6 @@
 ![](https://user-images.githubusercontent.com/7261408/80327526-fa93ed00-886e-11ea-9304-a53c29661d21.png)
 
 
-另外明道云中的文档预览服务是单独的容器服务，默认启动在服务器的 38880 端口，所以也需要进行代理，代理配置完成后在 `/data/mingdao/script//data/mingdao/script/docker-compose.yaml` 添加文档预览访问地址的环境变量 `ENV_MINGDAO_DOCURL`，如下图：
+另外明道云中的文档预览服务是单独的容器服务，默认启动在服务器的 38880 端口，所以也需要进行代理，代理配置完成后在 `/data/mingdao/script/data/mingdao/script/docker-compose.yaml` 添加文档预览访问地址的环境变量 `ENV_MINGDAO_DOCURL`，如下图：
 
 ![image](https://user-images.githubusercontent.com/7261408/80584932-0933fd00-8a45-11ea-96d2-707f85ab4906.png)
