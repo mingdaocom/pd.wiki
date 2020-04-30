@@ -2,7 +2,7 @@
 
 通过右上角头像下拉列表的 **系统配置**，在更多设置通过访问 **安装管理器**，在 **端口与访问地址设置** 功能进行设置，设置完成后重启即可生效，如下图：
 
-![](https://user-images.githubusercontent.com/7261408/80327526-fa93ed00-886e-11ea-9304-a53c29661d21.png)
+![](https://user-images.githubusercontent.com/7261408/80687683-3f34b800-8afd-11ea-90a0-76fcf54ca956.png)
 
 
 另外明道云中的文档预览服务是单独的容器服务，默认启动在服务器的 38880 端口，所以也需要进行代理，代理配置完成后在 `/data/mingdao/script/data/mingdao/script/docker-compose.yaml` 添加文档预览访问地址的环境变量 `ENV_MINGDAO_DOCURL`，如下图：
