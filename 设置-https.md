@@ -7,7 +7,7 @@
 
 另外明道云中的文档预览服务是单独的容器服务，默认启动在服务器的 38880 端口，所以也需要进行代理，代理配置完成后在 `/data/mingdao/script/data/mingdao/script/docker-compose.yaml` 添加文档预览访问地址的环境变量 `ENV_MINGDAO_DOCURL`，如下图：
 
-![image](https://user-images.githubusercontent.com/7261408/80687003-34c5ee80-8afc-11ea-9d25-c7f9edc2f205.png)
+![](https://user-images.githubusercontent.com/7261408/80687486-f1b84b00-8afc-11ea-97bc-e9f0e8373821.png)
 
 
 nginx 配置参考如下:
