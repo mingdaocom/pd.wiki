@@ -8,7 +8,9 @@
 * 单机模式
    * [快速安装](https://github.com/mingdaocom/private-deployment/wiki/%E5%8D%95%E6%9C%BA%E6%A8%A1%E5%BC%8F%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85)
    * [版本升级](https://github.com/mingdaocom/private-deployment/wiki/%E5%8D%95%E6%9C%BA%E6%A8%A1%E5%BC%8F%E7%89%88%E6%9C%AC%E5%8D%87%E7%BA%A7)
-   * [数据备份与还原](https://github.com/mingdaocom/private-deployment/wiki/%E5%8D%95%E6%9C%BA%E6%A8%A1%E5%BC%8F%E6%95%B0%E6%8D%AE%E5%A4%87%E4%BB%BD%E4%B8%8E%E8%BF%98%E5%8E%9F)
+   * [数据备份与还原](https://github.com/mingdaocom/private-
+deployment/wiki/%E5%8D%95%E6%9C%BA%E6%A8%A1%E5%BC%8F%E6%95%B0%E6%8D%AE%E5%A4%87%E4%BB%BD%E4%B8%8E%E8%BF%98%E5%8E%9F)
+   * [离线安装](https://github.com/mingdaocom/private-deployment/wiki/%E5%A6%82%E4%BD%95%E7%A6%BB%E7%BA%BF%E5%AE%89%E8%A3%85)
 * 集群模式
    * [快速安装](https://github.com/mingdaocom/private-deployment/wiki/%E9%9B%86%E7%BE%A4%E6%A8%A1%E5%BC%8F%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85)
 ## 其他
@@ -23,6 +25,6 @@
 * [使用问题汇总](https://github.com/mingdaocom/private-deployment/wiki/%E4%BD%BF%E7%94%A8%E9%97%AE%E9%A2%98%E6%B1%87%E6%80%BB)
 * [如何启用发邮件功能](https://github.com/mingdaocom/private-deployment/wiki/%E5%A6%82%E4%BD%95%E5%90%AF%E7%94%A8%E5%8F%91%E9%82%AE%E4%BB%B6%E5%8A%9F%E8%83%BD)
 * [如何启用发短信功能](https://github.com/mingdaocom/private-deployment/wiki/%E5%A6%82%E4%BD%95%E5%90%AF%E7%94%A8%E5%8F%91%E7%9F%AD%E4%BF%A1%E5%8A%9F%E8%83%BD)
-* [如何离线安装](https://github.com/mingdaocom/private-deployment/wiki/%E5%A6%82%E4%BD%95%E7%A6%BB%E7%BA%BF%E5%AE%89%E8%A3%85)
+
 
 
