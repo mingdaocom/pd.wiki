@@ -12,6 +12,7 @@
    * [离线安装](https://github.com/mingdaocom/private-deployment/wiki/%E7%A6%BB%E7%BA%BF%E5%AE%89%E8%A3%85)
 * 集群模式
    * [快速安装](https://github.com/mingdaocom/private-deployment/wiki/%E9%9B%86%E7%BE%A4%E6%A8%A1%E5%BC%8F%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85)
+   * [环境变量说明](https://github.com/mingdaocom/private-deployment/wiki/%E9%9B%86%E7%BE%A4%E6%A8%A1%E5%BC%8F%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F%E8%AF%B4%E6%98%8E)
 ## 其他
 
 * [使用协议](https://github.com/mingdaocom/private-deployment/wiki/%E4%BD%BF%E7%94%A8%E5%8D%8F%E8%AE%AE)
