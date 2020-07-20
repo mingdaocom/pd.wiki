@@ -1,6 +1,7 @@
 ## 系统设计
 
 * [路线图](https://github.com/mingdaocom/private-deployment/wiki/%E8%B7%AF%E7%BA%BF%E5%9B%BE)
+
 ## 部署文档
 * [常用命令](https://github.com/mingdaocom/private-deployment/wiki/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4)
 * [设置代理](https://github.com/mingdaocom/private-deployment/wiki/%E8%AE%BE%E7%BD%AE%E4%BB%A3%E7%90%86)
@@ -12,6 +13,7 @@
    * [离线安装](https://github.com/mingdaocom/private-deployment/wiki/%E7%A6%BB%E7%BA%BF%E5%AE%89%E8%A3%85)
 * 集群模式
    * [搭建指南](https://github.com/mingdaocom/private-deployment/wiki/%E9%9B%86%E7%BE%A4%E6%A8%A1%E5%BC%8F%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85)
+
 ## 其他
 
 * [使用协议](https://github.com/mingdaocom/private-deployment/wiki/%E4%BD%BF%E7%94%A8%E5%8D%8F%E8%AE%AE)
