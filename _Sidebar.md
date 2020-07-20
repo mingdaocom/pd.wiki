@@ -1,6 +1,5 @@
 ## 系统设计
 
-* [实现方案](https://github.com/mingdaocom/private-deployment/wiki/%E5%AE%9E%E7%8E%B0%E6%96%B9%E6%A1%88)
 * [路线图](https://github.com/mingdaocom/private-deployment/wiki/%E8%B7%AF%E7%BA%BF%E5%9B%BE)
 ## 部署文档
 * [常用命令](https://github.com/mingdaocom/private-deployment/wiki/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4)
