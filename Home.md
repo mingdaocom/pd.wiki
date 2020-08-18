@@ -4,7 +4,7 @@
 
 [明道云](https://www.mingdao.com) 是一个微服务架构的 APaaS 平台，基于 Docker 镜像实现分布式与集群部署。在私有部署模式下，如果依然采用较多的独立服务就会过度复杂，为了简化部署过程，让更多用户可以自助高效完成部署，我们最终采用基于微服务架构的单体程序模式，将所有相关微服务镜像合并成一个镜像文件，镜像内包含各种依赖的组件服务，如：`MySQL`、`MongoDB`、`Elasticsearch`、`Kafka`、`Zookeeper` 等，同时包含了基于 [MinIO](https://min.io/) 的文件对象存储 和 基于 [OnlyOffice](https://github.com/mingdaocom/Docker-DocumentServer) 的在线文档预览模块，实现一个命令启动整个明道云服务。
 
-谈到单体程序模式就会涉及单点故障的问题，但明道云私有部署版的单体模式更多是使整个部署操作足够简洁，内部依然是一个微服务集合（类似 K8S 中的 Pod），所以为了较好的保证容器内各服务进程的可用性，在容器内部预置了健康检查线程，当某服务出现崩溃时能自动恢复。查看 [单机部署模式](https://github.com/mingdaocom/private-deployment/wiki/%E6%8A%80%E6%9C%AF%E7%99%BD%E7%9A%AE%E4%B9%A6#%E5%8D%95%E6%9C%BA%E9%83%A8%E7%BD%B2%E6%A8%A1%E5%BC%8F)
+谈到单体程序模式就会涉及单点故障的问题，但明道云私有部署版的单体模式更多是使整个部署操作足够简洁，内部依然是一个微服务集合（*类似 K8S 中的 Pod*），所以为了较好的保证容器内各服务进程的可用性，在容器内部预置了健康检查线程，当某服务出现崩溃时能自动恢复。查看 [单机部署模式](https://github.com/mingdaocom/private-deployment/wiki/%E6%8A%80%E6%9C%AF%E7%99%BD%E7%9A%AE%E4%B9%A6#%E5%8D%95%E6%9C%BA%E9%83%A8%E7%BD%B2%E6%A8%A1%E5%BC%8F)
 
 集群模式则是将单体程序中的组件部分独立与集群化，主要包括存储相关组件（`MySQL`、`MongoDB`、`Elasticsearch`、`Kafka`、`Zookeeper` 等）独立集群部署和明道云服务镜像多实例集群部署。明道云服务镜像本身是自适应单机与集群部署模式的，并不需要单独的镜像来实现集群部署，用户只需在镜像启动时设置特定的环境变量即可。查看 [集群部署模式](https://github.com/mingdaocom/private-deployment/wiki/%E6%8A%80%E6%9C%AF%E7%99%BD%E7%9A%AE%E4%B9%A6#%E9%9B%86%E7%BE%A4%E9%83%A8%E7%BD%B2%E6%A8%A1%E5%BC%8F)
 
