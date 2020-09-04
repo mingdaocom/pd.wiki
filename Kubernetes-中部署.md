@@ -1,4 +1,4 @@
-明道云在 kubernetes 中部署是通过 Helm（推荐使用 Helm 3） 来安装的，支持单实例和多实例的部署模式，两种模式主要区别在数据存储上。另外由于明道云私有部署是需要绑定许可证秘钥才可以正常使用，所以和 `docker-compose` 部署模式下类似，kubernetes 部署模式下也需要依赖安装管理器，只是它附属功能完全被阉割了。在kubernetes 部署模式下，安装管理器只有一个作用，生成服务器ID挂载到 Pod 中，后续使用该服务器ID进行许可证秘钥申请与绑定。
+明道云在 kubernetes 中部署需要通过 Helm（*推荐使用 Helm 3*）来安装，支持单实例和多实例的部署模式，两种模式主要区别在数据存储上。另外由于明道云私有部署是需要绑定许可证秘钥才可以正常使用，所以和 `docker-compose` 部署模式下类似，kubernetes 部署模式下也需要依赖安装管理器，只是它附属功能完全被阉割了。在kubernetes 部署模式下，安装管理器只有一个作用，生成服务器ID挂载到 Pod 中，后续使用该服务器ID进行许可证秘钥申请与绑定。
 
 1. 启动安装管理器
 
@@ -17,6 +17,6 @@
 
 1. 在 Node 节点中拉取以下镜像（镜像较大，不建议在启动时自动拉取，等待时间会比较长）
    ```
-   docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-community:1.6.0
+   docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-community:1.7.0
    docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-doc:1.1.0
    ```
