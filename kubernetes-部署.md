@@ -1,4 +1,4 @@
-明道云在 kubernetes 中部署是通过 Helm（推荐使用 Helm 3） 来实现的。
+明道云在 kubernetes 中部署是通过 Helm（推荐使用 Helm 3） 来安装的。
 
 1. 添加明道云提供的 Chart 仓库源
 
