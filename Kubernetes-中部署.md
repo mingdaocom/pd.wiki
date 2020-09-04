@@ -32,3 +32,31 @@
    docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-doc:1.1.0
    ```
 
+1. 创建 PV
+   
+   服务器ID标识文件是通过 PVC 的方式进行挂载的，如下：
+   ```
+    persistence:
+      svid:
+        existingClaim: "" # 使用已存在的 pvc
+        storageClass: "mingdaoyun-svid-sc" # 空代表任意选择满足要求的 PV
+        accessMode: ReadOnlyMany # 需要支持 ReadOnlyMany
+        size: 10Mi
+        annotations: {}
+   ```
+   所以可定义一个资源满足要求且 storageClass 为 `mingdaoyun-svid-sc` 的 PV，如果签名服务端ID标识文件是通过 NFS 进行共享的，则 PV 定义可参考如下：
+   ```
+    apiVersion: v1
+    kind: PersistentVolume
+    metadata:
+      name: mingdaoyun-svid-pv
+    spec:
+      nfs:
+        path: /mdy_svid
+        server: 172.17.30.83
+      accessModes:
+      - ReadOnlyMany
+      capacity:
+        storage: 10Mi
+      storageClassName: mingdaoyun-svid-sc
+   ``` 
