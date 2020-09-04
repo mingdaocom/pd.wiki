@@ -4,9 +4,14 @@
 
    推荐使用 kubernetes 集群外的一台机器部署安装管理器。下载最新版 [安装管理器](https://github.com/mingdaocom/private-deployment/releases/latest)，解压并通过命令 `bash ./service.sh start` 启动，启动成功后默认服务器ID标识文件生成在 `/data/mingdao/data` 文件中，之后需要将该文件挂载到 Pod（**注意：此文件会一直动态变化，所以不要以复制粘贴的方式来使用，否则系统出现无法正常使用的情况**）
 
-1. 添加明道云提供的 Chart 仓库源
+1. 添加 Master 节点执行以下命令添加明道云提供的 Chart 仓库源（**请确保 Helm 已安装**）
 
    ```
    helm repo add mingdaoyun-charts https://mingdaoyun.tencentcloudcr.com/chartrepo/charts
    helm repo update
+   ```
+1. 在 Node 节点中拉取以下镜像（镜像较大，不建议在启动时自动拉取，等待时间会比较长）
+   ```
+   docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-community:1.6.0
+   docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-doc:1.1.0
    ```
