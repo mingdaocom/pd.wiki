@@ -10,4 +10,3 @@
    helm repo add mingdaoyun-charts https://mingdaoyun.tencentcloudcr.com/chartrepo/charts
    helm repo update
    ```
-1. 启动明道云安装管理器
