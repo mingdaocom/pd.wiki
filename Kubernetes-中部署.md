@@ -12,6 +12,7 @@
    ```
 
    可通过执行 `helm search repo mingdaoyun-charts` 命令查看源下相关 Chart
+
    ![](https://user-images.githubusercontent.com/7261408/92221216-b923e600-eecf-11ea-9f70-302841b71518.png)
 
 1. 在 Node 节点中拉取以下镜像（镜像较大，不建议在启动时自动拉取，等待时间会比较长）
