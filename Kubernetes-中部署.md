@@ -1,4 +1,4 @@
-明道云在 kubernetes 中部署需要通过 [Helm](https://helm.sh/)（*推荐使用 Helm 3*）来安装，支持单实例和多实例的部署模式，两种模式主要区别在数据存储上。另外由于明道云私有部署是需要绑定许可证秘钥才可以正常使用，所以和 `docker-compose` 部署模式下类似，kubernetes 部署模式下也需要依赖安装管理器，只是它附属功能完全被阉割了。在kubernetes 部署模式下，安装管理器只有一个作用，生成服务器ID挂载到 Pod 中，后续使用该服务器ID进行许可证秘钥申请与绑定。
+明道云在 kubernetes 中部署需要通过 [Helm](https://helm.sh/)（*推荐使用 Helm 3*）来安装，支持单实例和多实例的部署模式，两种模式主要区别在数据存储上，目前明道云主要提供 `mingdaoyun`、`mingdaoyun-doc`、`mingdaoyun-file` 3个 chart 包， [查看详细说明](#chart-参数说明)。另外由于明道云私有部署是需要绑定许可证秘钥才可以正常使用，所以和 `docker-compose` 部署模式下类似，kubernetes 部署模式下也需要依赖安装管理器，只是它附属功能完全被阉割了。在kubernetes 部署模式下，安装管理器只有一个作用，生成服务器ID挂载到 Pod 中，后续使用该服务器ID进行许可证秘钥申请与绑定。
 
 1. 启动安装管理器
 
@@ -11,7 +11,7 @@
    ln /data/mingdao/data /mdy_svid/data 
    ```
 
-   `/etc/exports` 内容如下，请将 172.17.30.0/24 换成自己的内网网段：
+   `/etc/exports` 内容如下，请将 172.17.30.0/24 换成对应内网网段：
 
    ```
    /mdy_svid  172.17.30.0/24(insecure,rw,async,no_root_squash)
@@ -24,17 +24,17 @@
    helm repo update
    ```
 
-   可执行 `helm search repo mingdaoyun-charts` 命令查看源下相关 chart，如：
+   可通过执行 `helm search repo mingdaoyun-charts` 命令查看源下相关 chart，如：
 
    ![](https://user-images.githubusercontent.com/7261408/92221216-b923e600-eecf-11ea-9f70-302841b71518.png)
 
-1. 在 Node 节点中拉取以下镜像（镜像较大，不建议在启动时自动拉取，等待时间会比较长）
+1. 在 Node 节点拉取以下镜像（镜像较大，不建议在启动时自动拉取，等待时间会比较长）
    ```
    docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-community:1.7.0
    docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-doc:1.1.0
    ```
 
-1. 定义服务器ID标识文件的 PV
+1. 定义服务器ID标识文件挂载所需 PV
    
    在 mingdaoyun chart 模板定义中服务器ID标识文件已声明需要通过 PVC 的方式进行挂载，如下：
    ```
@@ -46,7 +46,9 @@
         size: 10Mi
         annotations: {}
    ```
-   基于以上 NFS 的例子，定义 PV，暂命名为 `mingdaoyun-svid-pv.yaml`，内容如下 ：
+   基于 NFS 形式定义 PV，内容如下 ：
+
+   `mingdaoyun-svid-pv.yaml`
    ```
     apiVersion: v1
     kind: PersistentVolume
@@ -65,7 +67,7 @@
 
 1. 定义数据持久化的 PV （**如果启用外部存储，可忽略此步骤**）
 
-   在 mingdaoyun chart 模板定义中数据持久化已声明需要通过 PVC 的方式进行挂载，默认如下，通常只需要把 enabled 重置为 true：
+   在 mingdaoyun chart 模板定义中数据持久化已声明需要通过 PVC 的方式进行挂载，默认如下，通常只需把 enabled 重置为 true：
    ```
     persistence:
       data:
@@ -76,7 +78,9 @@
         size: 10Mi
         annotations: {}
    ```
-   如果基于 NFS 定义 PV（根据实际情况创建 PV，不建议使用 NFS，这里只是个例子），暂命名为 `mingdaoyun-data-pv.yaml`，内容如下 ：
+   如果基于 NFS 定义 PV（基于性能上的考虑，数据挂载部分实际使用中不建议使用 NFS，这里只是个例子），内容如下 ：
+
+   `mingdaoyun-data-pv.yaml`
    ```
     apiVersion: v1
     kind: PersistentVolume
@@ -92,7 +96,9 @@
         storage: 20Gi
       storageClassName: mingdaoyun-data-sc # 与 PVC 中声明的 storageClass 一致
    ``` 
+
    最终 `/etc/exports` 文件内容如下，修改后重启 NFS 服务：
+
    ```
    /mdy_svid  172.17.30.0/24(insecure,rw,async,no_root_squash)
    /mdy_data  172.17.30.0/24(insecure,rw,async,no_root_squash)
@@ -100,7 +106,7 @@
 
 1. 安装 chart 
 
-    创建PV
+    创建 PV
     ```
     kubectl apply -f mingdaoyun-svid-pv.yaml
     kubectl apply -f mingdaoyun-data-pv.yaml # 启用外部存储时不需要
@@ -111,11 +117,11 @@
     helm install mingdaoyun-doc mingdaoyun-charts/mingdaoyun-doc
     ```
 
-    安装 mindaoyun，创建自定义参数文件 mingdaoyun-values.yaml，内容如下，将 $MASTER_NODE_IP 替换成当前 Kubernetes 集群的 Master Node IP。[查看各 chart 字段配置说明](#chart-参数说明)
+    安装 mindaoyun，创建自定义参数文件 mingdaoyun-values.yaml，内容如下，将 $MASTER_NODE_IP 替换成当前 Kubernetes 集群的 Master Node IP。
 
     `mingdaoyun-values.yaml`:
 
-    未启用外部存储组件的情况下最简单配置如下：
+    未启用外部存储下最简单配置如下（**这种情况下 replicaCount 固定为 1**）：
     ```
     serviceUrl: "http://$MASTER_NODE_IP:32100"
     docUrl: "http://$MASTER_NODE_IP:32101"
@@ -124,7 +130,7 @@
         enabled: true
     ```
     
-    启用外部存储组件最简单配置如下：
+    启用外部存储最简单配置如下：
     ```
     replicaCount: 3
     serviceUrl: "http://$MASTER_NODE_IP:32100"
@@ -150,7 +156,7 @@
       file:
         uri: "127.0.0.1:9000"
         accesskey: "mdstorage"
-        secrectkey: "123456"
+        secrectkey: "mdstorage@123"
     ```
 
     ```
@@ -213,6 +219,13 @@
 
 #### 文档预览（mingdaoyun-doc）
 
+文档预览组件需要独立的 chart，安装成功后需要将 mingdaoyun-doc 服务的访问地址配置到 `mingdaoyun` 服务的 `docUrl` 字段上。
+
+安装示例如下：
+```
+helm install mingdaoyun-doc mingdaoyun-charts/mingdaoyun-doc
+```
+
 |字段|描述|
 | :--------------------------------------- | :----------------------------------------------------------- |
 | replicaCount | 副本数量，默认：1                  |
@@ -232,6 +245,21 @@
 | service.externalIPs|  默认：[] |
 
 #### 文件存储（mingdaoyun-file）
+
+在非启用外部存储时并不需要安装 `mingdaoyun-file` chart，这里主要是考虑这个服务相对比较特殊，虽然是基于 MinIO 进行的封装，但却没办法直接基于 Kubernetes 来部署。**目前 mingdaoyun-file 还只支持创建单个 Pod，并不能自定义 replicaCount。**
+
+安装示例如下：
+
+`mingdaoyun-file-values.yaml`
+```
+serviceUrl: "http://$MASTER_NODE_IP:32100"
+accesskey: "mdstorage"
+secrectkey: "mdstorage@123"
+```
+
+```
+helm install -f mingdaoyun-file-values.yaml mingdaoyun-file mingdaoyun-charts/mingdaoyun-file
+```
 
 |字段|描述|
 | :--------------------------------------- | :----------------------------------------------------------- |
