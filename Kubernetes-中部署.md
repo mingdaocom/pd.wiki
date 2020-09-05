@@ -17,14 +17,14 @@
    /mdy_svid  172.17.30.0/24(insecure,rw,async,no_root_squash)
    ```
 
-1. 在 Master 节点执行以下命令添加明道云提供的 Chart 仓库源（**请确保 Helm 已安装**）
+1. 在 Master 节点执行以下命令添加明道云提供的 chart 仓库源
 
    ```
    helm repo add mingdaoyun-charts https://mingdaoyun.tencentcloudcr.com/chartrepo/charts
    helm repo update
    ```
 
-   可通过执行 `helm search repo mingdaoyun-charts` 命令查看源下相关 Chart
+   可执行 `helm search repo mingdaoyun-charts` 命令查看源下相关 chart，如：
 
    ![](https://user-images.githubusercontent.com/7261408/92221216-b923e600-eecf-11ea-9f70-302841b71518.png)
 
