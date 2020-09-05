@@ -62,3 +62,13 @@
         storage: 10Mi
       storageClassName: mingdaoyun-svid-sc # 与 PVC 中声明的 storageClass 一致
    ``` 
+
+
+### chart 参数说明：
+
+#### mingdaoyun
+|--|--|
+
+#### mingdaoyun-doc
+
+#### mingdaoyun-file
