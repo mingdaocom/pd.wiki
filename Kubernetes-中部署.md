@@ -85,6 +85,11 @@
 | service.nodePort | 默认：32100|
 | service.externalIPs|  默认：[] |
 
+| service.externalIPs|  默认：[] |
+| service.externalIPs|  默认：[] |
+| service.externalIPs|  默认：[] |
+| service.externalIPs|  默认：[] |
+| service.externalIPs|  默认：[] |
 
 #### mingdaoyun-doc
 |字段|描述|
