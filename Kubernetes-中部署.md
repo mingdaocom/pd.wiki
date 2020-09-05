@@ -73,9 +73,9 @@
       data:
         enabled: false
         existingClaim: "" # 使用已存在的 pvc，accessMode 和 size 满足要求即可
-        storageClass: "mingdaoyun-svid-sc" # 空代表自动绑定匹配条件的 PV
-        accessMode: ReadOnlyMany # 需支持 ReadOnlyMany 的访问模式
-        size: 10Mi
+        storageClass: "mingdaoyun-data-sc" # 空代表自动绑定匹配条件的 PV
+        accessMode: ReadWriteMany # 需支持 ReadOnlyMany 的访问模式
+        size: 10Gi
         annotations: {}
    ```
    如果基于 NFS 定义 PV（基于性能上的考虑，在实际使用中数据挂载不建议使用 NFS，这里只是个例子），内容如下 ：
