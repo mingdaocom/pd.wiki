@@ -63,7 +63,7 @@
       storageClassName: mingdaoyun-svid-sc # 与 PVC 中声明的 storageClass 一致
    ``` 
 
-1. 定义数据持久化的 PV （**如果启用外部存储的方式，可忽略此步骤**）
+1. 定义数据持久化的 PV （**如果启用外部存储，可忽略此步骤**）
 
    在 mingdaoyun chart 模板定义中数据持久化已声明需要通过 PVC 的方式进行挂载，默认如下，通常只需要把 enabled 重置为 true：
    ```
@@ -103,7 +103,7 @@
     创建PV
     ```
     kubectl apply -f mingdaoyun-svid-pv.yaml
-    kubectl apply -f mingdaoyun-data-pv.yaml
+    kubectl apply -f mingdaoyun-data-pv.yaml # 启用外部存储时不需要
     ```
 
     安装 mingdaoyun-doc
