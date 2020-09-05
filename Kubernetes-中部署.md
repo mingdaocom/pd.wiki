@@ -71,7 +71,8 @@
 | :--------------------------------------- | :----------------------------------------------------------- |
 | serviceUrl | 系统访问地址，如果外层设置了代理，则配置代理地址                        |
 | docUrl | 文档预览（mingdaoyun-doc）服务访问地址                     |
-| replicaCount | 副本数量，默认：1                  |
+| replicaCount | 副本数量，默认：1    
+| nodeSelector | 节点选择，默认：{} |              |
 | image.repository | 镜像仓库                 |
 | image.pullPolicy | 镜像拉取策略 |
 | image.tag| 镜像版本 |
@@ -82,7 +83,8 @@
 | service.type | 服务类型，默认：NodePort |
 | service.clusterIP| 默认:~，空 |
 | service.port | 默认：8880|
-| service.nodePort | 默认：32100|
+| service.nodePort | 默认：32100，type 为 NodePort 时有效 |
+| service.loadBalancerIP| 负载均衡IP地址，type 为 LoadBalancer 时有效 |
 | service.externalIPs|  默认：[] |
 | persistence.svid.existingClaim | 指定已存在的 PVC 名称，默认："" |
 | persistence.svid.storageClass | 指定特定 storageClassName 的 PV，默认："mingdaoyun-svid-sc" |
@@ -111,14 +113,46 @@
 | storageComponent.file.accesskey| 访问 key，如：mdstorage |
 | storageComponent.file.secrectkey| 访问密钥，如：123456 |
 
-
-
-
 #### mingdaoyun-doc
 |字段|描述|
 | :--------------------------------------- | :----------------------------------------------------------- |
-| COMPlus_ThreadPool_ForceMinWorkerThreads | 默认 100 即可（与 Redis Driver 相关）                         |
+| replicaCount | 副本数量，默认：1                  |
+| nodeSelector | 节点选择，默认：{} |
+| image.repository | 镜像仓库                 |
+| image.pullPolicy | 镜像拉取策略 |
+| image.tag| 镜像版本 |
+| resources.limits.cpu | 最大 CPU 核数限制，默认：4|
+| resources.limits.memory| 最大内存限制，默认：4G|
+| resources.requests.cpu | 最小 CPU 核数要求，默认：1|
+| resources.requests.memory| 最小内存要求，默认：1G|
+| service.type | 服务类型，默认：NodePort |
+| service.clusterIP| 默认:~，空 |
+| service.port | 默认：8000|
+| service.nodePort | 默认：32101，type 为 NodePort 时有效 |
+| service.loadBalancerIP| 负载均衡IP地址，type 为 LoadBalancer 时有效 |
+| service.externalIPs|  默认：[] |
+
 #### mingdaoyun-file
 |字段|描述|
 | :--------------------------------------- | :----------------------------------------------------------- |
-| COMPlus_ThreadPool_ForceMinWorkerThreads | 默认 100 即可（与 Redis Driver 相关）                         |
+| serviceUrl | 系统访问地址，如果外层设置了代理，则配置代理地址，同 mingdaoyun serviceUrl 字段                |
+| accesskey| 访问 key，默认：mdstorage |
+| secrectkey| 访问密钥，默认：123456 |
+| replicaCount | 固定为1，暂不支持集群模式 |
+| nodeSelector | 节点选择，默认：{} |
+| image.repository | 镜像仓库，registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-file |
+| image.pullPolicy | 镜像拉取策略，默认：IfNotPresent |
+| image.tag| 镜像版本 |
+| resources.requests.cpu | 最小 CPU 核数要求，默认：1|
+| resources.requests.memory| 最小内存要求，默认：1G|
+| service.type | 服务类型，默认：ClusterIP |
+| service.clusterIP| 默认:~，空 |
+| service.port | 默认：9000|
+| service.nodePort | 默认：32102，type 为 NodePort 时有效 |
+| service.loadBalancerIP| 负载均衡IP地址，type 为 LoadBalancer 时有效 |
+| service.externalIPs|  默认：[] |
+| persistence.existingClaim | 指定已存在的 PVC 名称，默认："" |
+| persistence.storageClass | 指定特定 storageClassName 的 PV，默认："mingdaoyun-file-sc" |
+| persistence.accessMode | 访问模式，PV 需支持：ReadWriteMany |
+| persistence.size| 存储大小，默认：10Gi |
+| persistence.annotations| 默认：{} |
