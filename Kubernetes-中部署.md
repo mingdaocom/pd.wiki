@@ -2,15 +2,17 @@
 
 1. 启动安装管理器
 
-   下载最新版 [安装管理器](https://github.com/mingdaocom/private-deployment/releases/latest) (*推荐使用 kubernetes 集群外的一台机器部署安装管理器*)，解压并通过命令 `bash ./service.sh start` 启动，启动成功后默认服务器ID标识文件生成在 `/data/mingdao/data` 文件中，之后需要将该文件挂载到 Pod（**注意：此文件会一直动态变化，所以不要以复制粘贴的方式来使用，否则系统出现无法正常使用的情况**）
+   下载最新版 [安装管理器](https://github.com/mingdaocom/private-deployment/releases/latest) (推荐使用 kubernetes 集群外的一台机器部署安装管理器)，解压并执行启动命令：`bash ./service.sh start`，启动成功后默认服务器ID标识文件生成在 `/data/mingdao/data` 文件中，此文件接下来需要将挂载到 Pod 中（**注意：服务器ID标识文件内容会一直动态变化，所以不要以复制粘贴的方式来使用，否则系统将出现无法正常使用的情况**）
 
 1. 将服务器ID标识文件共享，这里以 NFS 为例：
 
-   在安装管理器部署服务器上创建 NFS 服务，并将 `/data/mingdao/data` mount 出去，因为只需要单个文件，所以这里重新 ln 到了一个新目录 mdy_svid 下：
+   在安装管理器部署服务器上创建 NFS 服务，并将 `/data/mingdao/data` mount 出去，因为 NFS 只能以目录的方式进行共享，所以这里将 `/data/mingdao/data` 重新 ln 到了新目录 mdy_svid 下：
    ```
    ln /data/mingdao/data /mdy_svid/data 
    ```
-   `/etc/exports` 内容如下：
+
+   `/etc/exports` 内容如下，请将 172.17.30.0/24 换成自己的内网网段：
+
    ```
    /mdy_svid  172.17.30.0/24(insecure,rw,async,no_root_squash)
    ```
