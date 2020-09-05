@@ -36,29 +36,29 @@
 
 1. 创建 PV
    
-   服务器ID标识文件已声明通过 PVC 的方式进行挂载，默认定义如下：
+   在 chart 模板定义中服务器ID标识文件已声明需要通过 PVC 的方式进行挂载，如下：
    ```
     persistence:
       svid:
-        existingClaim: "" # 使用已存在的 pvc
-        storageClass: "mingdaoyun-svid-sc" # 空代表任意选择满足要求的 PV
-        accessMode: ReadOnlyMany # 需要支持 ReadOnlyMany
+        existingClaim: "" # 使用已存在的 pvc，accessMode 和 size 满足要求即可
+        storageClass: "mingdaoyun-svid-sc" # 空代表自动绑定匹配条件的 PV
+        accessMode: ReadOnlyMany # 需支持 ReadOnlyMany 的访问模式
         size: 10Mi
         annotations: {}
    ```
-   所以可定义一个资源满足要求且 storageClass 为 `mingdaoyun-svid-sc` 的 PV，如果签名服务端ID标识文件是通过 NFS 进行共享的，则 PV 定义可参考如下：
+   基于以上 NFS 的例子，定义 PV 如下：
    ```
     apiVersion: v1
     kind: PersistentVolume
     metadata:
-      name: mingdaoyun-svid-pv
+      name: mingdaoyun-svid-pv  
     spec:
       nfs:
         path: /mdy_svid
-        server: 172.17.30.83
+        server: 172.17.30.83  # NFS 服务内网IP
       accessModes:
       - ReadOnlyMany
       capacity:
         storage: 10Mi
-      storageClassName: mingdaoyun-svid-sc
+      storageClassName: mingdaoyun-svid-sc # 与 PVC 中声明的 storageClass 一致
    ``` 
