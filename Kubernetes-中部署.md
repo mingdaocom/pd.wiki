@@ -167,9 +167,9 @@
 
     ![](https://user-images.githubusercontent.com/7261408/92299552-c8fe0180-ef85-11ea-8dc2-cd4f38d1fb40.png)
 
-### chart 参数说明：
+### chart 说明：
 
-#### 微服务应用（mingdaoyun）
+#### 微服务应用（mingdaoyun chart）
 
 |字段|描述|
 | :--------------------------------------- | :----------------------------------------------------------- |
@@ -217,7 +217,7 @@
 | storageComponent.file.accesskey| 访问 key，如：mdstorage |
 | storageComponent.file.secrectkey| 访问密钥，如：mdstorage@123|
 
-#### 文档预览（mingdaoyun-doc）
+#### 文档预览（mingdaoyun-doc chart）
 
 文档预览组件需要独立的 chart，安装成功后需要将 mingdaoyun-doc 服务的访问地址配置到 `mingdaoyun` 服务的 `docUrl` 字段上。
 
@@ -244,9 +244,9 @@ helm install mingdaoyun-doc mingdaoyun-charts/mingdaoyun-doc
 | service.loadBalancerIP| 负载均衡IP地址，type 为 LoadBalancer 时有效 |
 | service.externalIPs|  默认：[] |
 
-#### 文件存储（mingdaoyun-file）
+#### 文件存储（mingdaoyun-file chart）
 
-在非启用外部存储时并不需要安装 `mingdaoyun-file` chart，这里主要是考虑这个服务相对比较特殊，虽然是基于 MinIO 进行的封装，但却没办法直接基于 Kubernetes 来部署。**目前 mingdaoyun-file 还只支持创建单个 Pod，并不能自定义 replicaCount。**
+在非启用外部存储时并不需要安装 `mingdaoyun-file`，这里主要是考虑这个服务相对比较特殊，虽然是基于 MinIO 进行的封装，但却没办法直接基于 Kubernetes 来部署。**目前 mingdaoyun-file 还只支持创建单个 Pod，并不能自定义 replicaCount。**
 
 安装示例如下：
 
