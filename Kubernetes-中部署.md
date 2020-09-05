@@ -67,8 +67,14 @@
 ### chart 参数说明：
 
 #### mingdaoyun
-|--|--|
-
+|字段|描述|
+| :--------------------------------------- | :----------------------------------------------------------- |
+| COMPlus_ThreadPool_ForceMinWorkerThreads | 默认 100 即可（与 Redis Driver 相关）                         |
 #### mingdaoyun-doc
-
+|字段|描述|
+| :--------------------------------------- | :----------------------------------------------------------- |
+| COMPlus_ThreadPool_ForceMinWorkerThreads | 默认 100 即可（与 Redis Driver 相关）                         |
 #### mingdaoyun-file
+|字段|描述|
+| :--------------------------------------- | :----------------------------------------------------------- |
+| COMPlus_ThreadPool_ForceMinWorkerThreads | 默认 100 即可（与 Redis Driver 相关）                         |
