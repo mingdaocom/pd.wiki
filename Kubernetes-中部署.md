@@ -34,7 +34,7 @@
    docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-doc:1.1.0
    ```
 
-1. 创建 PV
+1. 定义服务器ID标识文件的 PV
    
    在 chart 模板定义中服务器ID标识文件已声明需要通过 PVC 的方式进行挂载，如下：
    ```
@@ -46,7 +46,7 @@
         size: 10Mi
         annotations: {}
    ```
-   基于以上 NFS 的例子，定义 PV 如下：
+   基于以上 NFS 的例子，定义 PV，暂命名为 `mingdaoyun-svid-pv.yaml`，内容如下 ：
    ```
     apiVersion: v1
     kind: PersistentVolume
@@ -62,6 +62,32 @@
         storage: 10Mi
       storageClassName: mingdaoyun-svid-sc # 与 PVC 中声明的 storageClass 一致
    ``` 
+
+如果不考虑数据持久化，以上步骤完成后即可进行安装：
+
+1. 创建PV
+```
+kubectl apply -f mingdaoyun-svid-pv.yaml
+```
+1. 安装 mingdaoyun-doc
+```
+helm install mingdaoyun-doc mingdaoyun-charts/mingdaoyun-doc
+```
+1. 安装 mindaoyun
+
+创建自定义参数文件 mingdaoyun-values.yaml，内容如下，$MASTER_NODE_IP 替换成当前 Kubernetes 集群的 Master Node IP，关于端口，请参考 [chart 参数说明]()：
+
+```
+serviceUrl: "http://$MASTER_NODE_IP:32100"
+docUrl: "http://$MASTER_NODE_IP:32101"
+```
+
+```
+helm install -f mingdaoyun-values.yaml mingdaoyun mingdaoyun-charts/mingdaoyun
+```
+1. 查看状态
+
+![](https://user-images.githubusercontent.com/7261408/92299552-c8fe0180-ef85-11ea-8dc2-cd4f38d1fb40.png)
 
 
 ### chart 参数说明：
