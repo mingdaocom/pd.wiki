@@ -209,7 +209,7 @@
 | storageComponent.elasticsearch.password| Elasticsearch 密码：如：123456 |
 | storageComponent.file.uri| 文件存储服务地址：127.0.0.1:35001 |
 | storageComponent.file.accesskey| 访问 key，如：mdstorage |
-| storageComponent.file.secrectkey| 访问密钥，如：123456 |
+| storageComponent.file.secrectkey| 访问密钥，如：mdstorage@123|
 
 #### 文档预览（mingdaoyun-doc）
 
@@ -236,8 +236,8 @@
 |字段|描述|
 | :--------------------------------------- | :----------------------------------------------------------- |
 | serviceUrl | 系统访问地址，如果外层设置了代理，则配置代理地址，同 mingdaoyun serviceUrl 字段                |
-| accesskey| 访问 key，默认：mdstorage |
-| secrectkey| 访问密钥，默认：123456 |
+| accesskey| 访问 key，默认：mdstorage，3个字符以上 |
+| secrectkey| 访问密钥，默认：mdstorage@123，8~40个字符 |
 | replicaCount | 固定为1，暂不支持集群模式 |
 | nodeSelector | 节点选择，默认：{} |
 | image.repository | 镜像仓库，registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-file |
