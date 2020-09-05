@@ -46,7 +46,7 @@
         size: 10Mi
         annotations: {}
    ```
-   基于 NFS 形式定义 PV，内容如下 ：
+   如果是基于 NFS，可如下定义 PV：
 
    `mingdaoyun-svid-pv.yaml`
    ```
@@ -78,7 +78,7 @@
         size: 10Mi
         annotations: {}
    ```
-   如果基于 NFS 定义 PV（基于性能上的考虑，数据挂载部分实际使用中不建议使用 NFS，这里只是个例子），内容如下 ：
+   如果基于 NFS 定义 PV（基于性能上的考虑，在实际使用中数据挂载不建议使用 NFS，这里只是个例子），内容如下 ：
 
    `mingdaoyun-data-pv.yaml`
    ```
