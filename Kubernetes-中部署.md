@@ -219,9 +219,7 @@
 
 #### 文档预览（mingdaoyun-doc chart）
 
-文档预览组件需要独立的 chart，安装成功后需要将 mingdaoyun-doc 服务的访问地址配置到 `mingdaoyun` 服务的 `docUrl` 字段上。
-
-安装示例如下：
+文档预览组件需要独立的 chart，安装成功后需要将 `mingdaoyun-doc` 服务的访问地址配置到 `mingdaoyun` 服务的 `docUrl` 字段上。安装示例如下：
 ```
 helm install mingdaoyun-doc mingdaoyun-charts/mingdaoyun-doc
 ```
@@ -246,9 +244,7 @@ helm install mingdaoyun-doc mingdaoyun-charts/mingdaoyun-doc
 
 #### 文件存储（mingdaoyun-file chart）
 
-在非启用外部存储时并不需要安装 `mingdaoyun-file`，这里主要是考虑这个服务相对比较特殊，虽然是基于 MinIO 进行的封装，但却没办法直接基于 Kubernetes 来部署。**目前 mingdaoyun-file 还只支持创建单个 Pod，并不能自定义 replicaCount。**
-
-安装示例如下：
+在非启用外部存储时并不需要安装 `mingdaoyun-file`。明道云私有部署版文件存储是基于 MinIO 实现的，因为有一些特殊处理，所以另外提供了明道云镜像，`mingdaoyun-file` chart 主要实现基于明道云镜像来安装部署。**目前 mingdaoyun-file 只支持创建单个 Pod，并不能自定义 replicaCount**，安装示例如下：
 
 `mingdaoyun-file-values.yaml`
 ```
