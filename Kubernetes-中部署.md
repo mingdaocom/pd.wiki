@@ -36,7 +36,7 @@
 
 1. 定义服务器ID标识文件的 PV
    
-   在 chart 模板定义中服务器ID标识文件已声明需要通过 PVC 的方式进行挂载，如下：
+   在 mingdaoyun chart 模板定义中服务器ID标识文件已声明需要通过 PVC 的方式进行挂载，如下：
    ```
     persistence:
       svid:
@@ -63,36 +63,77 @@
       storageClassName: mingdaoyun-svid-sc # 与 PVC 中声明的 storageClass 一致
    ``` 
 
-如果不考虑数据持久化，以上步骤完成后即可进行安装：
+1. 定义数据持久化的 PV
 
-1. 创建PV
-```
-kubectl apply -f mingdaoyun-svid-pv.yaml
-```
-1. 安装 mingdaoyun-doc
-```
-helm install mingdaoyun-doc mingdaoyun-charts/mingdaoyun-doc
-```
-1. 安装 mindaoyun
+   在 mingdaoyun chart 模板定义中数据持久化已声明需要通过 PVC 的方式进行挂载，默认如下，通常只需要把 enabled 重置为 true：
+   ```
+    persistence:
+      data:
+        enabled: false
+        existingClaim: "" # 使用已存在的 pvc，accessMode 和 size 满足要求即可
+        storageClass: "mingdaoyun-svid-sc" # 空代表自动绑定匹配条件的 PV
+        accessMode: ReadOnlyMany # 需支持 ReadOnlyMany 的访问模式
+        size: 10Mi
+        annotations: {}
+   ```
+   如果基于 NFS 定义 PV（根据实际情况创建 PV，不建议使用 NFS，这里只是个例子），暂命名为 `mingdaoyun-data-pv.yaml`，内容如下 ：
+   ```
+    apiVersion: v1
+    kind: PersistentVolume
+    metadata:
+      name: mingdaoyun-data-pv  
+    spec:
+      nfs:
+        path: /mdy_data
+        server: 172.17.30.83  # NFS 服务内网IP
+      accessModes:
+      - ReadWriteMany
+      capacity:
+        storage: 20Gi
+      storageClassName: mingdaoyun-data-sc # 与 PVC 中声明的 storageClass 一致
+   ``` 
+   最终 `/etc/exports` 文件内容如下，修改后重启 NFS 服务：
+   ```
+   /mdy_svid  172.17.30.0/24(insecure,rw,async,no_root_squash)
+   /mdy_data  172.17.30.0/24(insecure,rw,async,no_root_squash)
+   ```
 
-创建自定义参数文件 mingdaoyun-values.yaml，内容如下，$MASTER_NODE_IP 替换成当前 Kubernetes 集群的 Master Node IP，关于端口，请参考 [chart 参数说明]()：
+1. 安装 chart 
 
-```
-serviceUrl: "http://$MASTER_NODE_IP:32100"
-docUrl: "http://$MASTER_NODE_IP:32101"
-```
+    创建PV
+    ```
+    kubectl apply -f mingdaoyun-svid-pv.yaml
+    kubectl apply -f mingdaoyun-data-pv.yaml
+    ```
 
-```
-helm install -f mingdaoyun-values.yaml mingdaoyun mingdaoyun-charts/mingdaoyun
-```
-1. 查看状态
+    安装 mingdaoyun-doc
+    ```
+    helm install mingdaoyun-doc mingdaoyun-charts/mingdaoyun-doc
+    ```
 
-![](https://user-images.githubusercontent.com/7261408/92299552-c8fe0180-ef85-11ea-8dc2-cd4f38d1fb40.png)
+    安装 mindaoyun，创建自定义参数文件 mingdaoyun-values.yaml，内容如下，将 $MASTER_NODE_IP 替换成当前 Kubernetes 集群的 Master Node IP。[查看各 chart 字段配置说明]()
 
+    `mingdaoyun-values.yaml`:
+    ```
+    serviceUrl: "http://$MASTER_NODE_IP:32100"
+    docUrl: "http://$MASTER_NODE_IP:32101"
+    persistence:
+      data:
+        enabled: true
+    ```
+
+    ```
+    helm install -f mingdaoyun-values.yaml mingdaoyun mingdaoyun-charts/mingdaoyun
+    ```
+
+    查看状态，确认正常后可通过 `http://$MASTER_NODE_IP:32100` 进行访问：
+
+    ![](https://user-images.githubusercontent.com/7261408/92299552-c8fe0180-ef85-11ea-8dc2-cd4f38d1fb40.png)
 
 ### chart 参数说明：
 
-#### mingdaoyun
+#### 微服务应用（mingdaoyun）
+
 |字段|描述|
 | :--------------------------------------- | :----------------------------------------------------------- |
 | serviceUrl | 系统访问地址，如果外层设置了代理，则配置代理地址                        |
@@ -139,7 +180,8 @@ helm install -f mingdaoyun-values.yaml mingdaoyun mingdaoyun-charts/mingdaoyun
 | storageComponent.file.accesskey| 访问 key，如：mdstorage |
 | storageComponent.file.secrectkey| 访问密钥，如：123456 |
 
-#### mingdaoyun-doc
+#### 文档预览（mingdaoyun-doc）
+
 |字段|描述|
 | :--------------------------------------- | :----------------------------------------------------------- |
 | replicaCount | 副本数量，默认：1                  |
@@ -158,7 +200,8 @@ helm install -f mingdaoyun-values.yaml mingdaoyun mingdaoyun-charts/mingdaoyun
 | service.loadBalancerIP| 负载均衡IP地址，type 为 LoadBalancer 时有效 |
 | service.externalIPs|  默认：[] |
 
-#### mingdaoyun-file
+#### 文件存储（mingdaoyun-file）
+
 |字段|描述|
 | :--------------------------------------- | :----------------------------------------------------------- |
 | serviceUrl | 系统访问地址，如果外层设置了代理，则配置代理地址，同 mingdaoyun serviceUrl 字段                |
