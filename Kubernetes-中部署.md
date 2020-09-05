@@ -36,7 +36,7 @@
 
 1. 定义服务器ID标识文件挂载所需 PV
    
-   在 mingdaoyun chart 模板定义中服务器ID标识文件已声明需要通过 PVC 的方式进行挂载，如下：
+   在 `mingdaoyun` chart 模板定义中服务器ID标识文件已声明需要通过 PVC 的方式进行挂载，如下：
    ```
     persistence:
       svid:
@@ -67,7 +67,7 @@
 
 1. 定义数据持久化的 PV （**如果启用外部存储，可忽略此步骤**）
 
-   在 mingdaoyun chart 模板定义中数据持久化已声明需要通过 PVC 的方式进行挂载，默认如下，通常只需把 enabled 重置为 true：
+   在 `mingdaoyun` chart 模板定义中数据持久化已声明需要通过 PVC 的方式进行挂载，默认如下，通常只需把 enabled 重置为 true：
    ```
     persistence:
       data:
@@ -106,18 +106,18 @@
 
 1. 安装 chart 
 
-    创建 PV
+    **创建 PV**
     ```
     kubectl apply -f mingdaoyun-svid-pv.yaml
     kubectl apply -f mingdaoyun-data-pv.yaml # 启用外部存储时不需要
     ```
 
-    安装 mingdaoyun-doc
+    **安装 mingdaoyun-doc**
     ```
     helm install mingdaoyun-doc mingdaoyun-charts/mingdaoyun-doc
     ```
 
-    安装 mindaoyun，创建自定义参数文件 mingdaoyun-values.yaml，内容如下，将 $MASTER_NODE_IP 替换成当前 Kubernetes 集群的 Master Node IP。
+    **安装 mindaoyun**，创建自定义参数文件 mingdaoyun-values.yaml，内容如下，将 $MASTER_NODE_IP 替换成当前 Kubernetes 集群的 Master Node IP。
 
     `mingdaoyun-values.yaml`:
 
