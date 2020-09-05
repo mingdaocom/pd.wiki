@@ -63,9 +63,7 @@
       storageClassName: mingdaoyun-svid-sc # 与 PVC 中声明的 storageClass 一致
    ``` 
 
-1. 定义数据持久化的 PV
-
-   **如果启用外部存储的方式，可忽略这步，直接配置相关组件的连接地址即可。**
+1. 定义数据持久化的 PV （**如果启用外部存储的方式，可忽略此步骤**）
 
    在 mingdaoyun chart 模板定义中数据持久化已声明需要通过 PVC 的方式进行挂载，默认如下，通常只需要把 enabled 重置为 true：
    ```
@@ -116,12 +114,43 @@
     安装 mindaoyun，创建自定义参数文件 mingdaoyun-values.yaml，内容如下，将 $MASTER_NODE_IP 替换成当前 Kubernetes 集群的 Master Node IP。[查看各 chart 字段配置说明](#chart-参数说明)
 
     `mingdaoyun-values.yaml`:
+
+    未启用外部存储组件的情况下最简单配置如下：
     ```
     serviceUrl: "http://$MASTER_NODE_IP:32100"
     docUrl: "http://$MASTER_NODE_IP:32101"
     persistence:
       data:
         enabled: true
+    ```
+    
+    启用外部存储组件最简单配置如下：
+    ```
+    replicaCount: 3
+    serviceUrl: "http://$MASTER_NODE_IP:32100"
+    docUrl: "http://$MASTER_NODE_IP:32101"
+    storageComponent:
+      enabled: true
+      mongodb:
+        uri: "mongodb://127.0.0.1:27017"
+      mysql:
+        host: "127.0.0.1"
+        port: 3306
+        username: "root"
+        password: "123456"
+      redis:
+        host: "127.0.0.1"
+        port: 6379
+        password: ""
+      kafka:
+        uri: "127.0.0.1:9092"
+      elasticsearch:
+        uri: "127.0.0.1:9200"
+        password: ""
+      file:
+        uri: "127.0.0.1:9000"
+        accesskey: "mdstorage"
+        secrectkey: "123456"
     ```
 
     ```
