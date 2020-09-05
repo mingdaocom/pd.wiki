@@ -95,8 +95,7 @@
 | persistence.data.accessMode | 访问模式，PV 需支持：ReadWriteMany|
 | persistence.data.size| 存储大小，默认：10M |
 | persistence.data.annotations| 默认：{} |
-| storageComponent.enabled| 是否使用外部存储组件，默认：false |
-| storageComponent.data.annotations| 默认：{} |
+| storageComponent.enabled| 是否使用外部存储组件，默认：false，如果设置为 true，mongodb、mysql、redis、kafka、elasticsearch、file 都需要配置 |
 | storageComponent.mongodb.uri| MongoDB连接地址，如：mongodb://user:password@127.0.0.1:27017 |
 | storageComponent.mysql.host| MySQL地址，如：127.0.0.1 |
 | storageComponent.mysql.port| MySQL端口，如：3306 |
