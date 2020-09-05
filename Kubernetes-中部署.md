@@ -111,7 +111,7 @@
     helm install mingdaoyun-doc mingdaoyun-charts/mingdaoyun-doc
     ```
 
-    安装 mindaoyun，创建自定义参数文件 mingdaoyun-values.yaml，内容如下，将 $MASTER_NODE_IP 替换成当前 Kubernetes 集群的 Master Node IP。[查看各 chart 字段配置说明]()
+    安装 mindaoyun，创建自定义参数文件 mingdaoyun-values.yaml，内容如下，将 $MASTER_NODE_IP 替换成当前 Kubernetes 集群的 Master Node IP。[查看各 chart 字段配置说明](#chart-参数说明)
 
     `mingdaoyun-values.yaml`:
     ```
