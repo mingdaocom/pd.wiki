@@ -84,12 +84,36 @@
 | service.port | 默认：8880|
 | service.nodePort | 默认：32100|
 | service.externalIPs|  默认：[] |
+| persistence.svid.existingClaim | 指定已存在的 PVC 名称，默认："" |
+| persistence.svid.storageClass | 指定特定 storageClassName 的 PV，默认："mingdaoyun-svid-sc" |
+| persistence.svid.accessMode | 访问模式，PV 需支持：ReadOnlyMany |
+| persistence.svid.size| 存储大小，默认：10M |
+| persistence.svid.annotations| 默认：{} |
+| persistence.data.enabled | 是否持久化数据，默认：false |
+| persistence.data.existingClaim | 指定已存在的 PVC 名称，默认："" |
+| persistence.data.storageClass | 指定特定 storageClassName 的 PV，默认："mingdaoyun-data-sc" |
+| persistence.data.accessMode | 访问模式，PV 需支持：ReadWriteMany|
+| persistence.data.size| 存储大小，默认：10M |
+| persistence.data.annotations| 默认：{} |
+| storageComponent.enabled| 是否使用外部存储组件，默认：false |
+| storageComponent.data.annotations| 默认：{} |
+| storageComponent.mongodb.uri| MongoDB连接地址，如：mongodb://user:password@127.0.0.1:27017 |
+| storageComponent.mysql.host| MySQL地址，如：127.0.0.1 |
+| storageComponent.mysql.port| MySQL端口，如：3306 |
+| storageComponent.mysql.username| MySQL用户名，如：root |
+| storageComponent.mysql.password| MySQL密码，如：123456 |
+| storageComponent.redis.host| Redis地址，如：127.0.0.1 |
+| storageComponent.redis.port| Redis端口，如：6379 |
+| storageComponent.redis.password| Redis密码，如：123456 |
+| storageComponent.kafka.uri| Kafka连接地址，如：127.0.0.1:9092 |
+| storageComponent.elasticsearch.uri| Elasticsearch连接地址，如：127.0.0.1:9200 |
+| storageComponent.elasticsearch.password| Elasticsearch 密码：如：123456 |
+| storageComponent.file.uri| 文件存储服务地址：127.0.0.1:35001 |
+| storageComponent.file.accesskey| 访问 key，如：mdstorage |
+| storageComponent.file.secrectkey| 访问密钥，如：123456 |
 
-| service.externalIPs|  默认：[] |
-| service.externalIPs|  默认：[] |
-| service.externalIPs|  默认：[] |
-| service.externalIPs|  默认：[] |
-| service.externalIPs|  默认：[] |
+
+
 
 #### mingdaoyun-doc
 |字段|描述|
