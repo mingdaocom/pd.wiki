@@ -69,7 +69,23 @@
 #### mingdaoyun
 |字段|描述|
 | :--------------------------------------- | :----------------------------------------------------------- |
-| COMPlus_ThreadPool_ForceMinWorkerThreads | 默认 100 即可（与 Redis Driver 相关）                         |
+| serviceUrl | 【必填】系统访问地址，如果外层设置了代理，则配置代理地址                        |
+| docUrl | 【必填】文档预览（mingdaoyun-doc）服务访问地址                     |
+| replicaCount | 副本数量，默认：1                  |
+| image.repository | 镜像仓库                 |
+| image.pullPolicy | 镜像拉取策略 |
+| image.tag| 镜像版本 |
+| resources.limits.cpu | 最大 CPU 核数限制，默认：16|
+| resources.limits.memory| 最大内存限制，默认：64G|
+| resources.requests.cpu | 最小 CPU 核数要求，默认：2，不建议改小|
+| resources.requests.memory| 最小内存要求，默认：10G，不建议改小|
+| service.type | 服务类型，默认：NodePort |
+| service.clusterIP| 默认:~，空 |
+| service.port | 默认：8880|
+| service.nodePort | 默认：32100|
+| service.externalIPs|  默认：[] |
+
+
 #### mingdaoyun-doc
 |字段|描述|
 | :--------------------------------------- | :----------------------------------------------------------- |
