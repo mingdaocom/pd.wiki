@@ -65,7 +65,7 @@
       storageClassName: mingdaoyun-svid-sc # 与 PVC 中声明的 storageClass 一致
    ``` 
 
-1. 定义数据持久化的 PV （**如果启用外部存储，可忽略此步骤**）
+1. 定义数据持久化的 PV （**如果启用外部存储组件，可忽略此步骤**）
 
    在 `mingdaoyun` chart 模板定义中数据持久化已声明需要通过 PVC 的方式进行挂载，默认如下，通常只需把 enabled 重置为 true：
    ```
@@ -109,7 +109,7 @@
     **创建 PV**
     ```
     kubectl apply -f mingdaoyun-svid-pv.yaml
-    kubectl apply -f mingdaoyun-data-pv.yaml # 启用外部存储时不需要
+    kubectl apply -f mingdaoyun-data-pv.yaml # 启用外部存储组件时不需要
     ```
 
     **安装 mingdaoyun-doc**
@@ -121,7 +121,7 @@
 
     `mingdaoyun-values.yaml`:
 
-    未启用外部存储下最简单配置如下（**这种情况下 replicaCount 固定为 1**）：
+    不启用外部存储组件下最简单配置如下（**这种情况下 replicaCount 固定为 1**）：
     ```
     serviceUrl: "http://$MASTER_NODE_IP:32100"
     docUrl: "http://$MASTER_NODE_IP:32101"
@@ -130,7 +130,7 @@
         enabled: true
     ```
     
-    启用外部存储最简单配置如下：
+    启用外部存储组件下最简单配置如下：
     ```
     replicaCount: 3
     serviceUrl: "http://$MASTER_NODE_IP:32100"
@@ -201,7 +201,7 @@
 | persistence.data.accessMode | 访问模式，PV 需支持：ReadWriteMany|
 | persistence.data.size| 存储大小，默认：10M |
 | persistence.data.annotations| 默认：{} |
-| storageComponent.enabled| 是否使用外部存储组件，默认：false，如果设置为 true，mongodb、mysql、redis、kafka、elasticsearch、file 都需要配置 |
+| storageComponent.enabled| 是否使用外部存储组件，默认：false，如果设置为 true，则需要配置 mongodb、mysql、redis、kafka、elasticsearch、file |
 | storageComponent.mongodb.uri| MongoDB连接地址，如：mongodb://user:password@127.0.0.1:27017 |
 | storageComponent.mysql.host| MySQL地址，如：127.0.0.1 |
 | storageComponent.mysql.port| MySQL端口，如：3306 |
@@ -244,7 +244,7 @@ helm install mingdaoyun-doc mingdaoyun-charts/mingdaoyun-doc
 
 #### 文件存储（mingdaoyun-file chart）
 
-在非启用外部存储时并不需要安装 `mingdaoyun-file`。明道云私有部署版文件存储是基于 MinIO 实现的，因为有一些特殊处理，所以另外提供了明道云镜像，`mingdaoyun-file` chart 主要实现基于明道云镜像来安装部署。**目前 mingdaoyun-file 只支持创建单个 Pod，并不能自定义 replicaCount**，安装示例如下：
+在不启用外部存储组件时不需要安装 `mingdaoyun-file`。明道云私有部署版文件存储是基于 MinIO 实现的，因为有一些特殊处理，所以另外提供了明道云镜像，`mingdaoyun-file` chart 主要实现基于明道云镜像来安装部署。**目前 mingdaoyun-file 只支持创建单个 Pod，并不能自定义 replicaCount**，安装示例如下：
 
 `mingdaoyun-file-values.yaml`
 ```
