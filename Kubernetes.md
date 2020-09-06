@@ -121,7 +121,7 @@
 
     `mingdaoyun-values.yaml`:
 
-    不启用外部存储组件下最简单配置如下（**这种情况下 replicaCount 固定为 1**）：
+    不启用外部存储组件时最简单配置如下（**这种情况下 replicaCount 固定为 1**）：
     ```
     serviceUrl: "http://$MASTER_NODE_IP:32100"
     docUrl: "http://$MASTER_NODE_IP:32101"
@@ -130,7 +130,7 @@
         enabled: true
     ```
     
-    启用外部存储组件下最简单配置如下：
+    启用外部存储组件时最简单配置如下：
     ```
     replicaCount: 3
     serviceUrl: "http://$MASTER_NODE_IP:32100"
