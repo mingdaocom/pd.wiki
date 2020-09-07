@@ -138,23 +138,23 @@
     storageComponent:
       enabled: true
       mongodb:
-        uri: "mongodb://172.17.30.86:27017"
+        uri: "mongodb://172.17.30.84:27017"
       mysql:
-        host: "172.17.30.86"
+        host: "172.17.30.84"
         port: 3306
         username: "root"
         password: "123456"
       redis:
-        host: "172.17.30.86"
+        host: "172.17.30.84"
         port: 6379
         password: "123456"
       kafka:
-        uri: "172.17.30.86:9092"
+        uri: "172.17.30.84:9092"
       elasticsearch:
-        uri: "172.17.30.86:9200"
+        uri: "172.17.30.84:9200"
         password: "123456"
       file:
-        uri: "172.17.30.86:9000"
+        uri: "172.17.30.84:9000"
         accesskey: "mdstorage"
         secrectkey: "mdstorage@123"
     ```
@@ -202,18 +202,18 @@
 | persistence.data.size| 存储大小，默认：10M |
 | persistence.data.annotations| 默认：{} |
 | storageComponent.enabled| 是否使用外部存储组件，默认：false，如果设置为 true，则需要配置 mongodb、mysql、redis、kafka、elasticsearch、file |
-| storageComponent.mongodb.uri| MongoDB连接地址，如：mongodb://user:password@172.17.30.86:27017 |
-| storageComponent.mysql.host| MySQL地址，如：172.17.30.86 |
+| storageComponent.mongodb.uri| MongoDB连接地址，如：mongodb://user:password@172.17.30.84:27017 |
+| storageComponent.mysql.host| MySQL地址，如：172.17.30.84 |
 | storageComponent.mysql.port| MySQL端口，如：3306 |
 | storageComponent.mysql.username| MySQL用户名，如：root |
 | storageComponent.mysql.password| MySQL密码，可为空，如：123456 |
-| storageComponent.redis.host| Redis地址，如：172.17.30.86 |
+| storageComponent.redis.host| Redis地址，如：172.17.30.84 |
 | storageComponent.redis.port| Redis端口，如：6379 |
 | storageComponent.redis.password| Redis密码，可为空，如：123456 |
-| storageComponent.kafka.uri| Kafka连接地址，如：172.17.30.86:9092 |
-| storageComponent.elasticsearch.uri| Elasticsearch连接地址，如：172.17.30.86:9200 |
+| storageComponent.kafka.uri| Kafka连接地址，如：172.17.30.84:9092 |
+| storageComponent.elasticsearch.uri| Elasticsearch连接地址，如：172.17.30.84:9200 |
 | storageComponent.elasticsearch.password| Elasticsearch 密码，可为空，如：123456 |
-| storageComponent.file.uri| 文件存储服务地址：172.17.30.86:9000 |
+| storageComponent.file.uri| 文件存储服务地址：172.17.30.84:9000 |
 | storageComponent.file.accesskey| 访问 key，如：mdstorage |
 | storageComponent.file.secrectkey| 访问密钥，如：mdstorage@123|
 
