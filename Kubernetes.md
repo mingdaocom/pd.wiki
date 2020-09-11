@@ -162,8 +162,14 @@
     ```
     helm install -f mingdaoyun-values.yaml mingdaoyun mingdaoyun-charts/mingdaoyun
     ```
+     
+    > 注意：启用外部存储组件时，需要增加以下操作，部分存储模块有一些必要的初始化数据。
+    ```
+    kubectl exec -it mingdaoyun-0 bash
+    source /entrypoint-cluster.sh && clusterInit
+    ```
 
-    查看状态，确认正常后可通过 `http://$MASTER_NODE_IP:32100` 进行访问：
+    最后确认所有 Pod 都已处于 Running 状态后，可通过 `http://$MASTER_NODE_IP:32100` 进行访问：
 
     ![](https://user-images.githubusercontent.com/7261408/92299552-c8fe0180-ef85-11ea-8dc2-cd4f38d1fb40.png)
 
