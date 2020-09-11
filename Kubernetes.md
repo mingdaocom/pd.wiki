@@ -131,6 +131,8 @@
     ```
     
     启用外部存储组件时最简单配置如下：
+    
+    file 可使用明道云提供的 [mingdaoyun-file chart](#文件存储mingdaoyun-file-chart) 包进行安装，其他组件需自行完成搭建，可参考 [集群模式搭建指南](https://github.com/mingdaocom/private-deployment/wiki/%E9%9B%86%E7%BE%A4%E6%A8%A1%E5%BC%8F%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97) 。
     ```
     replicaCount: 3
     serviceUrl: "http://$MASTER_NODE_IP:32100"
