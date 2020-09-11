@@ -26,7 +26,7 @@
 
    可通过执行 `helm search repo mingdaoyun-charts` 命令查看源下相关 chart，如：
 
-   ![](https://user-images.githubusercontent.com/7261408/92221216-b923e600-eecf-11ea-9f70-302841b71518.png)
+   ![](https://user-images.githubusercontent.com/7261408/92938574-4a223080-f47f-11ea-9074-fb68aa4afc68.png)
 
 1. 在 Node 节点拉取以下镜像（镜像较大，不建议在启动时自动拉取，等待时间会比较长）
    ```
@@ -170,8 +170,7 @@
     ```
 
     最后确认所有 Pod 都已处于 Running 状态后，可通过 `http://$MASTER_NODE_IP:32100` 进行访问：
-
-    ![](https://user-images.githubusercontent.com/7261408/92299552-c8fe0180-ef85-11ea-8dc2-cd4f38d1fb40.png)
+    ![](https://user-images.githubusercontent.com/7261408/92938713-83f33700-f47f-11ea-9541-bc308ec08f33.png)
 
 ### chart 说明：
 
