@@ -93,7 +93,7 @@
       accessModes:
       - ReadWriteMany
       capacity:
-        storage: 20Gi
+        storage: 10Gi
       storageClassName: mingdaoyun-data-sc # 与 PVC 中声明的 storageClass 一致
    ``` 
 
@@ -180,16 +180,12 @@
 | image.repository | 镜像仓库                 |
 | image.pullPolicy | 镜像拉取策略 |
 | image.tag| 镜像版本 |
-| resources.limits.cpu | 最大 CPU 核数限制，默认：16|
-| resources.limits.memory| 最大内存限制，默认：64G|
-| resources.requests.cpu | 最小 CPU 核数要求，默认：2，不建议改小|
-| resources.requests.memory| 最小内存要求，默认：10G，不建议改小|
+| resources.requests.cpu | 最小 CPU 核数要求，默认：2 |
+| resources.requests.memory| 最小内存要求，默认：10G |
 | service.type | 服务类型，默认：NodePort |
 | service.clusterIP| 默认:~，空 |
 | service.port | 默认：8880|
 | service.nodePort | 默认：32100，type 为 NodePort 时有效 |
-| service.loadBalancerIP| 负载均衡IP地址，type 为 LoadBalancer 时有效 |
-| service.externalIPs|  默认：[] |
 | persistence.svid.existingClaim | 指定已存在的 PVC 名称，默认："" |
 | persistence.svid.storageClass | 指定特定 storageClassName 的 PV，默认："mingdaoyun-svid-sc" |
 | persistence.svid.accessMode | 访问模式，PV 需支持：ReadOnlyMany |
@@ -199,7 +195,7 @@
 | persistence.data.existingClaim | 指定已存在的 PVC 名称，默认："" |
 | persistence.data.storageClass | 指定特定 storageClassName 的 PV，默认："mingdaoyun-data-sc" |
 | persistence.data.accessMode | 访问模式，PV 需支持：ReadWriteMany|
-| persistence.data.size| 存储大小，默认：10M |
+| persistence.data.size| 存储大小，默认：10G |
 | persistence.data.annotations| 默认：{} |
 | storageComponent.enabled| 是否使用外部存储组件，默认：false，如果设置为 true，则需要配置 mongodb、mysql、redis、kafka、elasticsearch、file |
 | storageComponent.mongodb.uri| MongoDB连接地址，如：mongodb://user:password@172.17.30.84:27017 |
@@ -231,26 +227,23 @@ helm install mingdaoyun-doc mingdaoyun-charts/mingdaoyun-doc
 | image.repository | 镜像仓库                 |
 | image.pullPolicy | 镜像拉取策略 |
 | image.tag| 镜像版本 |
-| resources.limits.cpu | 最大 CPU 核数限制，默认：4|
-| resources.limits.memory| 最大内存限制，默认：4G|
-| resources.requests.cpu | 最小 CPU 核数要求，默认：1|
+| resources.requests.cpu | 最小 CPU 核数要求，默认：0.1|
 | resources.requests.memory| 最小内存要求，默认：1G|
 | service.type | 服务类型，默认：NodePort |
 | service.clusterIP| 默认:~，空 |
 | service.port | 默认：8000|
 | service.nodePort | 默认：32101，type 为 NodePort 时有效 |
-| service.loadBalancerIP| 负载均衡IP地址，type 为 LoadBalancer 时有效 |
-| service.externalIPs|  默认：[] |
 
 #### 文件存储（mingdaoyun-file chart）
 
-在不启用外部存储组件时不需要安装 `mingdaoyun-file`。明道云私有部署版文件存储是基于 MinIO 实现的，因为有一些特殊处理，所以另外提供了明道云镜像，`mingdaoyun-file` chart 主要实现基于明道云镜像来安装部署。**目前 mingdaoyun-file 只支持创建单个 Pod，并不能自定义 replicaCount**，安装示例如下：
+在不启用外部存储组件时不需要安装 `mingdaoyun-file`，集群模式下**至少设置 replicaCount 为 4**，安装示例如下：
 
 `mingdaoyun-file-values.yaml`
 ```
 serviceUrl: "http://$MASTER_NODE_IP:32100"
 accesskey: "mdstorage"
 secrectkey: "mdstorage@123"
+replicaCount: 1
 ```
 
 ```
@@ -262,21 +255,16 @@ helm install -f mingdaoyun-file-values.yaml mingdaoyun-file mingdaoyun-charts/mi
 | serviceUrl | 系统访问地址，如果外层设置了代理，则配置代理地址，同 mingdaoyun serviceUrl 字段                |
 | accesskey| 访问 key，默认：mdstorage，3个字符以上 |
 | secrectkey| 访问密钥，默认：mdstorage@123，8~40个字符 |
-| replicaCount | 固定为1，暂不支持集群模式 |
+| replicaCount | 副本数量，默认：1  |
 | nodeSelector | 节点选择，默认：{} |
 | image.repository | 镜像仓库，registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-file |
 | image.pullPolicy | 镜像拉取策略，默认：IfNotPresent |
 | image.tag| 镜像版本 |
-| resources.requests.cpu | 最小 CPU 核数要求，默认：1|
+| resources.requests.cpu | 最小 CPU 核数要求，默认：0.1|
 | resources.requests.memory| 最小内存要求，默认：1G|
-| service.type | 服务类型，默认：ClusterIP |
-| service.clusterIP| 默认:~，空 |
-| service.port | 默认：9000|
-| service.nodePort | 默认：32102，type 为 NodePort 时有效 |
-| service.loadBalancerIP| 负载均衡IP地址，type 为 LoadBalancer 时有效 |
-| service.externalIPs|  默认：[] |
+| service.port | 只支持 ClusterIP 类型，默认：9000|
 | persistence.existingClaim | 指定已存在的 PVC 名称，默认："" |
-| persistence.storageClass | 指定特定 storageClassName 的 PV，默认："mingdaoyun-file-sc" |
+| persistence.storageClass | 指定特定 storageClassName 的 PV，默认："mingdaoyun-file-sc"，集群模式下需要预先创建与 replicaCount 数量匹配的 PV  |
 | persistence.accessMode | 访问模式，PV 需支持：ReadWriteMany |
-| persistence.size| 存储大小，默认：10Gi |
+| persistence.size| 存储大小，默认：1Gi |
 | persistence.annotations| 默认：{} |
