@@ -190,7 +190,7 @@
 | image.tag| 镜像版本 |
 | resources.requests.cpu | 最小 CPU 核数要求，默认：2 |
 | resources.requests.memory| 最小内存要求，默认：10G |
-| service.type | 服务类型，默认：NodePort |
+| service.type | 服务类型，支持 NodePort（默认）、ClusterIP |
 | service.clusterIP| 默认:~，空 |
 | service.port | 默认：8880|
 | service.nodePort | 默认：32100，type 为 NodePort 时有效 |
@@ -237,7 +237,7 @@ helm install mingdaoyun-doc mingdaoyun-charts/mingdaoyun-doc
 | image.tag| 镜像版本 |
 | resources.requests.cpu | 最小 CPU 核数要求，默认：0.1|
 | resources.requests.memory| 最小内存要求，默认：1G|
-| service.type | 服务类型，默认：NodePort |
+| service.type | 服务类型，支持 NodePort（默认）、ClusterIP |
 | service.clusterIP| 默认:~，空 |
 | service.port | 默认：8000|
 | service.nodePort | 默认：32101，type 为 NodePort 时有效 |
@@ -270,7 +270,7 @@ helm install -f mingdaoyun-file-values.yaml mingdaoyun-file mingdaoyun-charts/mi
 | image.tag| 镜像版本 |
 | resources.requests.cpu | 最小 CPU 核数要求，默认：0.1|
 | resources.requests.memory| 最小内存要求，默认：1G|
-| service.port | 只支持 ClusterIP 类型，默认：9000|
+| service.port | 默认：9000，Headless Service |
 | persistence.existingClaim | 指定已存在的 PVC 名称，默认："" |
 | persistence.storageClass | 指定特定 storageClassName 的 PV，默认："mingdaoyun-file-sc"，集群模式下需要预先创建与 replicaCount 数量匹配的 PV  |
 | persistence.accessMode | 访问模式，PV 需支持：ReadWriteMany |
