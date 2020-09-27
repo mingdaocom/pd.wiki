@@ -26,11 +26,11 @@
 
    可通过执行 `helm search repo mingdaoyun-charts` 命令查看源下相关 chart，如：
 
-   ![](https://user-images.githubusercontent.com/7261408/92938574-4a223080-f47f-11ea-9074-fb68aa4afc68.png)
+   ![](https://user-images.githubusercontent.com/7261408/94354028-a5703780-00a9-11eb-98cd-fcf481bf6f5c.png)
 
 1. 在 Node 节点拉取以下镜像（镜像较大，不建议在启动时自动拉取，等待时间会比较长）
    ```
-   docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-community:1.7.0
+   docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-community:1.8.0
    docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-doc:1.1.0
    ```
 
