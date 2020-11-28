@@ -1,6 +1,6 @@
 # 明道云私有部署版
 
-<img src="https://user-images.githubusercontent.com/7261408/82203093-67ae1600-9935-11ea-8cd9-89b61b47b38f.png" alt="logo" height="150px" align="right"/>
+<img src="https://user-images.githubusercontent.com/7261408/82203093-67ae1600-9935-11ea-8cd9-89b61b47b38f.png" alt="logo" height="150px" />
 
 [明道云](https://www.mingdao.com) 是一个基于微服务架构的 APaaS 平台，采用 Docker 镜像进行部署。在私有部署模式下，如果部署依然采用较多的独立服务就会过度复杂，为了降低部署难度，让更多用户可以自助高效完成部署，我们最终采用基于微服务架构的单体程序模式，将所有相关微服务镜像合并成一个镜像文件，同时镜像内包含了依赖的存储组件（单机部署模式下可直接使用），如：`MySQL`、`MongoDB`、`Elasticsearch`、`Kafka`、`Zookeeper` 等，同时包含了基于 [MinIO](https://min.io/) 的文件对象存储 和 基于 [OnlyOffice](https://github.com/mingdaocom/Docker-DocumentServer) 的在线文档预览模块，实现一个命令启动整个明道云服务。
 
