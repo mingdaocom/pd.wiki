@@ -1,6 +1,6 @@
-#### mingdaoyun（微服务应用 chart package）
+### mingdaoyun（微服务应用 chart package）
 
-支持的自定义配置如下：
+支持自定义配置如下：
 |字段|描述|
 | :--------------------------------------- | :----------------------------------------------------------- |
 | serviceUrl | 系统访问地址，如果外层设置了代理，则配置代理地址                        |
@@ -43,14 +43,9 @@
 | storageComponent.file.accesskey| 访问 key，如：mdstorage |
 | storageComponent.file.secrectkey| 访问密钥，如：mdstorage@123|
 
-#### mingdaoyun-doc（文档预览服务 chart package）
+### mingdaoyun-doc（文档预览服务 chart package）
 
-文档预览组件是独立的 chart，安装成功后需要将 `mingdaoyun-doc` 服务的访问地址配置到 `mingdaoyun` 服务的 `docUrl` 字段上。安装示例如下：
-```
-helm install mingdaoyun-doc mingdaoyun-charts/mingdaoyun-doc
-```
-
-支持的自定义配置如下：
+支持自定义配置如下：
 |字段|描述|
 | :--------------------------------------- | :----------------------------------------------------------- |
 | replicaCount | 副本数量，默认：1                  |
@@ -65,22 +60,9 @@ helm install mingdaoyun-doc mingdaoyun-charts/mingdaoyun-doc
 | service.port | 默认：8000|
 | service.nodePort | 默认：32101，type 为 NodePort 时有效 |
 
-#### mingdaoyun-file（文件存储服务 chart package）
+### mingdaoyun-file（文件存储服务 chart package）
 
-在不启用自定义存储组件时不需要安装 `mingdaoyun-file`，集群模式下**至少设置 replicaCount 为 4**，安装示例如下 `mingdaoyun-file-values.yaml` ：
-
-```
-serviceUrl: "http://$MASTER_NODE_IP:32100"
-accesskey: "mdstorage"
-secrectkey: "mdstorage@123"
-replicaCount: 1
-```
-
-```
-helm install -f mingdaoyun-file-values.yaml mingdaoyun-file mingdaoyun-charts/mingdaoyun-file
-```
-
-支持的自定义配置如下：
+支持自定义配置如下：
 |字段|描述|
 | :--------------------------------------- | :----------------------------------------------------------- |
 | serviceUrl | 系统访问地址，如果外层设置了代理，则配置代理地址，同 mingdaoyun serviceUrl 字段                |
