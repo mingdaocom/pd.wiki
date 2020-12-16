@@ -42,6 +42,10 @@
 | storageComponent.file.uri| 文件存储服务地址：172.17.30.84:9000 |
 | storageComponent.file.accesskey| 访问 key，如：mdstorage |
 | storageComponent.file.secrectkey| 访问密钥，如：mdstorage@123|
+| storageComponent.file.secrectkey| 访问密钥，如：mdstorage@123|
+| storageComponent.file.secrectkey| 访问密钥，如：mdstorage@123|
+| storageComponent.file.secrectkey| 访问密钥，如：mdstorage@123|
+| storageComponent.file.secrectkey| 访问密钥，如：mdstorage@123|
 
 ### mingdaoyun-doc（文档预览服务 chart package）
 
