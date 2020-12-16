@@ -58,6 +58,7 @@
 |字段|描述|
 | :--------------------------------------- | :----------------------------------------------------------- |
 | replicaCount | 副本数量，默认：1                  |
+| serviceIntranetHost | mingdaoyun 服务内网访问 host（如：mingdaoyun:8880），mingdaoyun-doc 需要可访问 mingdaoyun 地址，如果不通，可通过设置此参数  |
 | nodeSelector | 节点选择，默认：{} |
 | image.repository | 镜像仓库                 |
 | image.pullPolicy | 镜像拉取策略 |
