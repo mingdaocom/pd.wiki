@@ -10,9 +10,9 @@
 * 集群模式
    * [部署指南](https://github.com/mingdaocom/private-deployment/wiki/%E9%9B%86%E7%BE%A4%E6%A8%A1%E5%BC%8F%E9%83%A8%E7%BD%B2%E6%8C%87%E5%8D%97)
 * Kubernetes
-   * [单实例部署]()
-   * [多实例部署]()
-   * [ingress-nginx]()
+   * [单实例部署](https://github.com/mingdaocom/private-deployment/wiki/Kubernetes-%E5%8D%95%E5%AE%9E%E4%BE%8B%E9%83%A8%E7%BD%B2)
+   * [多实例部署](https://github.com/mingdaocom/private-deployment/wiki/Kubernetes-%E5%A4%9A%E5%AE%9E%E4%BE%8B%E9%83%A8%E7%BD%B2)
+   * [ingress-nginx](https://github.com/mingdaocom/private-deployment/wiki/Kubernetes-%E9%83%A8%E7%BD%B2%E6%94%AF%E6%8C%81-ingress-nginx)
 * [Kubernetes](https://github.com/mingdaocom/private-deployment/wiki/Kubernetes)
 * [常用命令](https://github.com/mingdaocom/private-deployment/wiki/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4)
 * [环境变量](https://github.com/mingdaocom/private-deployment/wiki/%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F)
