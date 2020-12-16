@@ -121,7 +121,7 @@
 
     **安装 mindaoyun**，创建自定义参数文件 `mingdaoyun-values.yaml`，将 $MASTER_NODE_IP 替换成当前 Kubernetes 集群的 Master Node IP。默认以 NodePort 方式启动，端口为 32100
 
-    `mingdaoyun-values.yaml`:
+    `mingdaoyun-values.yaml`
     ```
     serviceUrl: "http://$MASTER_NODE_IP:32100"
     docUrl: "http://$MASTER_NODE_IP:32101"
