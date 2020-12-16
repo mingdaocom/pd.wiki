@@ -12,6 +12,7 @@
 * Kubernetes
    * [单实例部署]()
    * [多实例部署]()
+   * [ingress-nginx]()
 * [Kubernetes](https://github.com/mingdaocom/private-deployment/wiki/Kubernetes)
 * [常用命令](https://github.com/mingdaocom/private-deployment/wiki/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4)
 * [环境变量](https://github.com/mingdaocom/private-deployment/wiki/%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F)
