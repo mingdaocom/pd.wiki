@@ -69,6 +69,10 @@
 | service.clusterIP| 默认:~，空 |
 | service.port | 默认：8000|
 | service.nodePort | 默认：32101，type 为 NodePort 时有效 |
+| ingress.enabled| 是否开启 ingress，默认：false|
+| ingress.host| 域名，开启 ingress 后，docUrl 需要进行对应修改 |
+| ingress.tlsSecretName| tls 证书对应的 Secret 资源类型名称 |
+| ingress.annotations| 默认：{}|
 
 ### mingdaoyun-file（文件存储服务 chart package）
 
