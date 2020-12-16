@@ -42,10 +42,15 @@
 | storageComponent.file.uri| 文件存储服务地址：172.17.30.84:9000 |
 | storageComponent.file.accesskey| 访问 key，如：mdstorage |
 | storageComponent.file.secrectkey| 访问密钥，如：mdstorage@123|
-| storageComponent.file.secrectkey| 访问密钥，如：mdstorage@123|
-| storageComponent.file.secrectkey| 访问密钥，如：mdstorage@123|
-| storageComponent.file.secrectkey| 访问密钥，如：mdstorage@123|
-| storageComponent.file.secrectkey| 访问密钥，如：mdstorage@123|
+| ingress.enabled| 是否开启 ingress，默认：false|
+| ingress.host| 域名，开启 ingress 后，serviceUrl 需要进行对应修改 |
+| ingress.tlsSecretName| tls 证书对应的 Secret 资源类型名称 |
+| ingress.annotations| 默认：{}|
+| setting.iframe| iframe 引用策略，默认 SAMEORIGIN (同域）|
+| setting.workflow.consumerThreads | 工作流消息队列的消费线程数，默认：3|
+| setting.workflow.webhookTimeout | 工作流中 Webhook 执行接口的超时时间，单位秒，默认：10|
+| setting.workflow.parallelismThreads| 工作流并行消费线程池大小，默认：10|
+| setting.session.timeoutMinutes| 会话过期时间，单位分，默认：10080|
 
 ### mingdaoyun-doc（文档预览服务 chart package）
 
