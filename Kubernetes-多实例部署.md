@@ -1,3 +1,6 @@
+多实例部署模式下数据存储将使用单独提供的组件，主要包括：MySQL、MongoDB、Redis、ZooKeeper、Kafka、Elasticsearch。可参考 [集群模式搭建指南](https://github.com/mingdaocom/private-deployment/wiki/%E9%9B%86%E7%BE%A4%E6%A8%A1%E5%BC%8F%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97) 。
+
+
 # 部署步骤
 
 1. 启动安装管理器
@@ -94,8 +97,6 @@
     ```
 
     **安装 mindaoyun**。创建自定义参数配置文件 `mingdaoyun-values.yaml`，将 $MASTER_NODE_IP 替换成当前 Kubernetes 集群的 Master Node IP。默认以 NodePort 方式启动，端口为 32100
-
-    其他组件需自行完成搭建，可参考 [集群模式搭建指南](https://github.com/mingdaocom/private-deployment/wiki/%E9%9B%86%E7%BE%A4%E6%A8%A1%E5%BC%8F%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97) 。
 
     `mingdaoyun-values.yaml`
     ```
