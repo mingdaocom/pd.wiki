@@ -21,10 +21,9 @@
    * [charts](https://github.com/mingdaocom/private-deployment/wiki/Kubernetes-Charts)
 
 ## 其他
-* [技术支持](https://github.com/mingdaocom/private-deployment/wiki/%E6%8A%80%E6%9C%AF%E6%94%AF%E6%8C%81)
-* [使用协议](https://github.com/mingdaocom/private-deployment/wiki/%E4%BD%BF%E7%94%A8%E5%8D%8F%E8%AE%AE)
 * [技术白皮书](https://github.com/mingdaocom/private-deployment/wiki/%E6%8A%80%E6%9C%AF%E7%99%BD%E7%9A%AE%E4%B9%A6)
-* [产品使用帮助中心](http://support.mingdao.com/)
+* [使用协议](https://github.com/mingdaocom/private-deployment/wiki/%E4%BD%BF%E7%94%A8%E5%8D%8F%E8%AE%AE)
+* [使用帮助](https://github.com/mingdaocom/private-deployment/wiki/%E4%BD%BF%E7%94%A8%E5%B8%AE%E5%8A%A9)
 
 ## FAQ
 * [部署常见问题](https://github.com/mingdaocom/private-deployment/wiki/%E9%83%A8%E7%BD%B2%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98)
