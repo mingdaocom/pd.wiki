@@ -14,11 +14,11 @@
   * [环境变量](https://github.com/mingdaocom/private-deployment/wiki/%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F)
   * [常用命令](https://github.com/mingdaocom/private-deployment/wiki/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4)
 * Kubernetes
-   * [介绍](https://github.com/mingdaocom/private-deployment/wiki/Kubernetes-%E9%83%A8%E7%BD%B2%E4%BB%8B%E7%BB%8D)
+   * [部署介绍](https://github.com/mingdaocom/private-deployment/wiki/Kubernetes-%E9%83%A8%E7%BD%B2%E4%BB%8B%E7%BB%8D)
    * [单实例部署](https://github.com/mingdaocom/private-deployment/wiki/Kubernetes-%E5%8D%95%E5%AE%9E%E4%BE%8B%E9%83%A8%E7%BD%B2)
    * [多实例部署](https://github.com/mingdaocom/private-deployment/wiki/Kubernetes-%E5%A4%9A%E5%AE%9E%E4%BE%8B%E9%83%A8%E7%BD%B2)
-   * [charts](https://github.com/mingdaocom/private-deployment/wiki/Kubernetes-Charts)
    * [版本升级](https://github.com/mingdaocom/private-deployment/wiki/Kubernetes-%E7%89%88%E6%9C%AC%E5%8D%87%E7%BA%A7)
+   * [charts](https://github.com/mingdaocom/private-deployment/wiki/Kubernetes-Charts)
 
 ## 其他
 * [技术支持](https://github.com/mingdaocom/private-deployment/wiki/%E6%8A%80%E6%9C%AF%E6%94%AF%E6%8C%81)
