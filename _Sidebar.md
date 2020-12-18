@@ -1,5 +1,4 @@
 ## 系统设计
-
 * [路线图](https://github.com/mingdaocom/private-deployment/wiki/%E8%B7%AF%E7%BA%BF%E5%9B%BE)
 
 ## 部署文档
@@ -19,9 +18,9 @@
    * [单实例部署](https://github.com/mingdaocom/private-deployment/wiki/Kubernetes-%E5%8D%95%E5%AE%9E%E4%BE%8B%E9%83%A8%E7%BD%B2)
    * [多实例部署](https://github.com/mingdaocom/private-deployment/wiki/Kubernetes-%E5%A4%9A%E5%AE%9E%E4%BE%8B%E9%83%A8%E7%BD%B2)
    * [charts](https://github.com/mingdaocom/private-deployment/wiki/Kubernetes-Charts)
+   * [版本升级](https://github.com/mingdaocom/private-deployment/wiki/Kubernetes-%E7%89%88%E6%9C%AC%E5%8D%87%E7%BA%A7)
 
 ## 其他
-
 * [技术支持](https://github.com/mingdaocom/private-deployment/wiki/%E6%8A%80%E6%9C%AF%E6%94%AF%E6%8C%81)
 * [使用协议](https://github.com/mingdaocom/private-deployment/wiki/%E4%BD%BF%E7%94%A8%E5%8D%8F%E8%AE%AE)
 * [技术白皮书](https://github.com/mingdaocom/private-deployment/wiki/%E6%8A%80%E6%9C%AF%E7%99%BD%E7%9A%AE%E4%B9%A6)
