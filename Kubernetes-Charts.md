@@ -95,3 +95,6 @@
 | persistence.accessMode | 访问模式，PV 需支持：ReadWriteMany |
 | persistence.size| 存储大小，默认：1Gi |
 | persistence.annotations| 默认：{} |
+| storageComponent.redis.host| Redis地址，如：172.17.30.84，配置则开启缩略图缓存，建议配置 |
+| storageComponent.redis.port| Redis端口，如：6379 |
+| storageComponent.redis.password| Redis密码，可为空，如：123456 |
