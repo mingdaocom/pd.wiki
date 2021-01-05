@@ -13,9 +13,9 @@
 | resources.requests.cpu | 最小 CPU 核数要求，默认：2 |
 | resources.requests.memory| 最小内存要求，默认：10G |
 | service.type | 服务类型，支持 NodePort（默认）、ClusterIP |
-| service.clusterIP| 默认:~，空 |
+| service.clusterIP| 默认：~（空）|
 | service.port | 默认：8880|
-| service.nodePort | 默认：32100，type 为 NodePort 时有效 |
+| service.nodePort | 默认：32100，~ 则使用随机端口，type 为 NodePort 时有效 |
 | persistence.svid.existingClaim | 指定已存在的 PVC 名称，默认："" |
 | persistence.svid.storageClass | 指定特定 storageClassName 的 PV，默认："mingdaoyun-svid-sc" |
 | persistence.svid.accessMode | 访问模式，PV 需支持：ReadOnlyMany |
@@ -66,9 +66,9 @@
 | resources.requests.cpu | 最小 CPU 核数要求，默认：0.1|
 | resources.requests.memory| 最小内存要求，默认：1G|
 | service.type | 服务类型，支持 NodePort（默认）、ClusterIP |
-| service.clusterIP| 默认:~，空 |
+| service.clusterIP| 默认：~（空）|
 | service.port | 默认：8000|
-| service.nodePort | 默认：32101，type 为 NodePort 时有效 |
+| service.nodePort | 默认：32101，~ 则使用随机端口，type 为 NodePort 时有效 |
 | ingress.enabled| 是否开启 ingress，默认：false|
 | ingress.host| 域名，开启 ingress 后，docUrl 需要进行对应修改 |
 | ingress.tlsSecretName| tls 证书对应的 Secret 资源类型名称 |
