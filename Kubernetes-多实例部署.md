@@ -33,7 +33,7 @@
 
 1. 在 Node 节点拉取以下2个镜像（镜像较大，不建议在启动时通过自动拉取，等待时间会比较长）
    ```
-   docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-community:2.1.0
+   docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-community:2.1.1
    docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-doc:1.1.0
    ```
 
