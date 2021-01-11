@@ -5,9 +5,9 @@
 * Docker Compose
   * 单机模式
     * [快速安装](https://github.com/mingdaocom/private-deployment/wiki/%E5%8D%95%E6%9C%BA%E6%A8%A1%E5%BC%8F%E5%BF%AB%E9%80%9F%E5%AE%89%E8%A3%85)
-    * [数据备份与还原](https://github.com/mingdaocom/private-deployment/wiki/%E5%8D%95%E6%9C%BA%E6%A8%A1%E5%BC%8F%E6%95%B0%E6%8D%AE%E5%A4%87%E4%BB%BD%E4%B8%8E%E8%BF%98%E5%8E%9F)
-    * [离线安装](https://github.com/mingdaocom/private-deployment/wiki/%E7%A6%BB%E7%BA%BF%E5%AE%89%E8%A3%85)
     * [版本升级](https://github.com/mingdaocom/private-deployment/wiki/%E5%8D%95%E6%9C%BA%E6%A8%A1%E5%BC%8F%E7%89%88%E6%9C%AC%E5%8D%87%E7%BA%A7)
+    * [离线安装](https://github.com/mingdaocom/private-deployment/wiki/%E5%8D%95%E6%9C%BA%E9%83%A8%E7%BD%B2%E7%A6%BB%E7%BA%BF%E5%AE%89%E8%A3%85)
+    * [数据备份与还原](https://github.com/mingdaocom/private-deployment/wiki/%E5%8D%95%E6%9C%BA%E6%A8%A1%E5%BC%8F%E6%95%B0%E6%8D%AE%E5%A4%87%E4%BB%BD%E4%B8%8E%E8%BF%98%E5%8E%9F)
   * 集群模式
     * [部署指南](https://github.com/mingdaocom/private-deployment/wiki/%E9%9B%86%E7%BE%A4%E6%A8%A1%E5%BC%8F%E9%83%A8%E7%BD%B2%E6%8C%87%E5%8D%97)
     * [版本升级](https://github.com/mingdaocom/private-deployment/wiki/%E9%9B%86%E7%BE%A4%E6%A8%A1%E5%BC%8F%E7%89%88%E6%9C%AC%E5%8D%87%E7%BA%A7)
