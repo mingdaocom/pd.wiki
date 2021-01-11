@@ -14,4 +14,5 @@
 
 # 安装流程图
 
-![安装流程图](https://user-images.githubusercontent.com/7261408/88251002-fe9fa180-ccdb-11ea-9ef3-224a1aff5a95.png)
+![](https://user-images.githubusercontent.com/7261408/104143318-f35f4000-53f9-11eb-910a-959e1a8d0648.jpg)
+
