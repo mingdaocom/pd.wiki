@@ -91,6 +91,11 @@
     accesskey: "mdstorage"
     secrectkey: "mdstorage@123"
     replicaCount: 4
+    storageComponent:
+      redis:
+        host: "${IP}"
+        port: 6379
+        password: "123456"
     ```
 
     ```
