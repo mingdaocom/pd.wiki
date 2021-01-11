@@ -11,7 +11,6 @@
   * 集群模式
     * [部署指南](https://github.com/mingdaocom/private-deployment/wiki/%E9%9B%86%E7%BE%A4%E6%A8%A1%E5%BC%8F%E9%83%A8%E7%BD%B2%E6%8C%87%E5%8D%97)
     * [版本升级](https://github.com/mingdaocom/private-deployment/wiki/%E9%9B%86%E7%BE%A4%E6%A8%A1%E5%BC%8F%E7%89%88%E6%9C%AC%E5%8D%87%E7%BA%A7)
-  * [版本升级](https://github.com/mingdaocom/private-deployment/wiki/%E7%89%88%E6%9C%AC%E5%8D%87%E7%BA%A7)
   * [设置代理](https://github.com/mingdaocom/private-deployment/wiki/%E8%AE%BE%E7%BD%AE%E4%BB%A3%E7%90%86)
   * [环境变量](https://github.com/mingdaocom/private-deployment/wiki/%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F)
   * [常用命令](https://github.com/mingdaocom/private-deployment/wiki/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4)
