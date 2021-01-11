@@ -12,7 +12,7 @@ helm repo update
 
 拉取目标版本镜像，如：
 ```
-docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-community:2.1.0
+docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-community:2.1.1
 ```
 
 升级（*mingdaoyun-values.yaml 是 install 时创建的自定义配置文件*）：
@@ -36,7 +36,7 @@ helm upgrade mingdaoyun-doc mingdaoyun-charts/mingdaoyun-doc
 
 拉取目标版本镜像，如：
 ```
-docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-file:1.0.0
+docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-file:1.1.0
 ```
 
 升级（*mingdaoyun-file-values.yaml 是 install 时创建的自定义配置文件，此服务一般不需要升级，除非有特殊说明*）：
