@@ -3,17 +3,17 @@
 1. 创建配置文件 `s3-config.json`，模板如下：
     ```
     {
-    "mode": 1,
-    "accessKeyID": "${Key}",
-    "secretAccessKey": "${Secret}",
-    "bucketEndPoint": "oss-cn-beijing.aliyuncs.com",
-    "bucketName": {
-      "mdmedia": "oss-mdtest",
-      "mdpic": "oss-mdtest",
-      "mdpub": "oss-mdtest",
-      "mdoc": "oss-mdtest"
-    },
-    "region": "oss-cn-beijing"
+      "mode": 1,
+      "accessKeyID": "${Key}",
+      "secretAccessKey": "${Secret}",
+      "bucketEndPoint": "oss-cn-beijing.aliyuncs.com",
+      "bucketName": {
+        "mdmedia": "oss-mdtest",
+        "mdpic": "oss-mdtest",
+        "mdpub": "oss-mdtest",
+        "mdoc": "oss-mdtest"
+      },
+      "region": "oss-cn-beijing"
     }
     ```
 
