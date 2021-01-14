@@ -16,11 +16,22 @@
       "region": "oss-cn-beijing"
     }
     ```
+    注意:目前明道共使用 mdmedia,mdpic,mdpub,mdoc共4个bucket，你可以在file服务s3的配置文件中配置需要映射存放的bucket目录
 
-1. 挂载配置
+
+
+2. 挂载配置
 
     修改 `docker-compose.yaml`:
     ```
     volumes:    
       -${s3-config.json宿主机路径}:/usr/local/file/s3-config.json
     ```
+
+3. 上传初始化基础文件包
+    
+   你可以使用各oss厂商所提供的工具,将基础文件包中的内容，上传到对应的bucket中(如配置文件中配置),
+   
+   
+   
+    
