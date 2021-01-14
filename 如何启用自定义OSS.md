@@ -33,8 +33,8 @@
    你可以使用各oss厂商所提供的工具,将基础文件包中的内容(mdmedia,mdpic,mdpub,mdoc 共4个文件夹)，上传到对应的bucket中(如配置文件中配置),
    
    例:
-    ![oss上传](https://media.mingdao.com/a301f76d-4bcb-4af4-a5f3-b5652b50201f/2021/0/14/2933ea7c-3a08-89e3-7285-3bb268ec4394.png?imageMogr2/auto-orient)
-    如图使用阿里oss浏览器，将基础文件上传至对应bucket中。(上传file_init文件包中/data/mdmedia  中文件 至  oss-mdtest 中)
+    https://shimo.im/docx/PcX6DkKVWTrJXqYR/ 《oss接入明道私有部署v1.0》
+    使用阿里oss浏览器，将基础文件上传至对应bucket中。(上传file_init文件包中/data/mdmedia  中文件 至  oss-mdtest 中)
 
 
    
