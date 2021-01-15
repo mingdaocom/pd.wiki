@@ -4,7 +4,7 @@
 |字段|描述|
 | :--------------------------------------- | :----------------------------------------------------------- |
 | serviceUrl | 系统访问地址，如果外层设置了代理，则配置代理地址                        |
-| docUrl | 文档预览（mingdaoyun-doc）服务访问地址                     |
+| docServiceEndpoint| 文档预览服务地址，默认：mingdaoyun-doc:8000            |
 | replicaCount | 副本数量，默认：1    
 | nodeSelector | 节点选择，默认：{} |              |
 | image.repository | 镜像仓库                 |
@@ -58,21 +58,14 @@
 |字段|描述|
 | :--------------------------------------- | :----------------------------------------------------------- |
 | replicaCount | 副本数量，默认：1                  |
-| serviceIntranetHost | mingdaoyun 服务内网访问 host（如：mingdaoyun:8880），mingdaoyun-doc 需要可访问 mingdaoyun 地址，如果不通，可通过设置此参数  |
+| serviceEndpoint| mingdaoyun 服务地址，默认：mingdaoyun:8880  |
 | nodeSelector | 节点选择，默认：{} |
 | image.repository | 镜像仓库                 |
 | image.pullPolicy | 镜像拉取策略 |
 | image.tag| 镜像版本 |
 | resources.requests.cpu | 最小 CPU 核数要求，默认：0.1|
 | resources.requests.memory| 最小内存要求，默认：1G|
-| service.type | 服务类型，支持 NodePort（默认）、ClusterIP |
-| service.clusterIP| 默认：~（空）|
-| service.port | 默认：8000|
-| service.nodePort | 默认：32101，~ 则使用随机端口，type 为 NodePort 时有效 |
-| ingress.enabled| 是否开启 ingress，默认：false|
-| ingress.host| 域名，开启 ingress 后，docUrl 需要进行对应修改 |
-| ingress.tlsSecretName| tls 证书对应的 Secret 资源类型名称 |
-| ingress.annotations| 默认：{}|
+| service.port | 默认：8000，Headless Service |
 
 ### mingdaoyun-file（文件存储服务 chart package）
 
