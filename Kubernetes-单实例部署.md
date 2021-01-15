@@ -136,4 +136,4 @@
 
     最后确认所有 Pod 都已处于 Running 状态后，可通过 `http://$MASTER_NODE_IP:32100` 进行访问：
 
-    ![](https://user-images.githubusercontent.com/7261408/102315120-8f8a5880-3fae-11eb-91cd-523d92b20636.png)
+   ![](https://user-images.githubusercontent.com/7261408/104673557-efdef800-571c-11eb-9f89-302875a02912.png)
