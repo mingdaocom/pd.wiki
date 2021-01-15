@@ -24,7 +24,7 @@ helm upgrade -f mingdaoyun-values.yaml mingdaoyun mingdaoyun-charts/mingdaoyun
 
 拉取目标版本镜像，如：
 ```
-docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-doc:1.1.0
+docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-doc:1.2.0
 ```
 
 升级（*此服务一般不需要升级，除非有特殊说明*）：
