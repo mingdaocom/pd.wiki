@@ -37,5 +37,9 @@
     使用阿里oss浏览器，将基础文件上传至对应bucket中。(上传file_init文件包中/data/mdmedia  中文件 至  oss-mdtest 中)
 
 
+   基础文件包下载地址如下:http://pdpublic.mingdao.com/private-deployment/source/1.0.0/file_init.tar.gz
+
+
+
    
     
