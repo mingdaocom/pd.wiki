@@ -28,10 +28,10 @@
 
 1. 初始化预制文件
     
-   下载地址：http://pdpublic.mingdao.com/private-deployment/source/1.0.0/file_init.tar.gz
+   下载地址：http://pdpublic.mingdao.com/private-deployment/source/1.0.0/file_init.tar.gz 
 
-   你可以使用各OSS厂商所提供的工具，将预制文件包中的内容(mdmedia、mdpic、mdpub、mdoc 共4个文件夹)，上传到对应的 bucket 中(如配置文件中配置)
+   你可以使用各OSS厂商所提供的工具，将预制文件包中的内容(mdmedia、mdpic、mdpub、mdoc 共4个文件夹)，上传到对应的 bucket 中(如配置文件中配置)。
    
-   例: https://shimo.im/docx/PcX6DkKVWTrJXqYR/ 《明道云私有部署OSS接入说明v1.0》，使用阿里OSS浏览器，将基础文件上传至对应 bucket中
+   例: https://shimo.im/docx/PcX6DkKVWTrJXqYR/ 《明道云私有部署OSS接入说明v1.0》，使用阿里OSS浏览器，将基础文件上传至对应 bucket 中。
    
     
