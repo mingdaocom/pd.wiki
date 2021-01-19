@@ -16,9 +16,7 @@
       "region": "oss-cn-beijing"
     }
     ```
-    注意:目前明道共使用 mdmedia,mdpic,mdpub,mdoc共4个bucket，你可以在file服务s3的配置文件中配置需要映射存放的bucket目录
-
-
+    注意：目前明道云系统共使用 mdmedia、mdpic、mdpub、mdoc 4个 bucket，您可以在配置文件中映射实际使用的 bucket
 
 1. 挂载配置
 
