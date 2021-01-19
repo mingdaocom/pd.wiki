@@ -20,7 +20,7 @@
 
 
 
-2. 挂载配置
+1. 挂载配置
 
     修改 `docker-compose.yaml`:
     ```
@@ -28,18 +28,12 @@
       -${s3-config.json宿主机路径}:/usr/local/file/s3-config.json
     ```
 
-3. 上传初始化基础文件包
+1. 初始化预制文件
     
-   你可以使用各oss厂商所提供的工具,将基础文件包中的内容(mdmedia,mdpic,mdpub,mdoc 共4个文件夹)，上传到对应的bucket中(如配置文件中配置),
+   下载地址：http://pdpublic.mingdao.com/private-deployment/source/1.0.0/file_init.tar.gz
+
+   你可以使用各OSS厂商所提供的工具，将预制文件包中的内容(mdmedia、mdpic、mdpub、mdoc 共4个文件夹)，上传到对应的 bucket 中(如配置文件中配置)
    
-   例:
-    https://shimo.im/docx/PcX6DkKVWTrJXqYR/ 《oss接入明道私有部署v1.0》
-    使用阿里oss浏览器，将基础文件上传至对应bucket中。(上传file_init文件包中/data/mdmedia  中文件 至  oss-mdtest 中)
-
-
-   基础文件包下载地址如下:http://pdpublic.mingdao.com/private-deployment/source/1.0.0/file_init.tar.gz
-
-
-
+   例: https://shimo.im/docx/PcX6DkKVWTrJXqYR/ 《明道云私有部署OSS接入说明v1.0》，使用阿里OSS浏览器，将基础文件上传至对应 bucket中
    
     
