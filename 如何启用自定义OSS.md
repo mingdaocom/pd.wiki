@@ -21,9 +21,17 @@
 1. 挂载配置
 
     修改 `docker-compose.yaml`:
+    
+    **单机模式（默认 `/data/mingdao/script/docker-compose.yaml`）**
     ```
     volumes:    
       -${s3-config.json宿主机路径}:/usr/local/file/s3-config.json
+    ```
+
+    **集群模式**
+    ```
+    volumes:    
+      -${s3-config.json宿主机路径}:/usr/local/private-storage/s3-config.json
     ```
 
 1. 初始化预制文件
