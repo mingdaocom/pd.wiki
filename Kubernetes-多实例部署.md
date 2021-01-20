@@ -33,8 +33,8 @@
 
 1. 在 Node 节点拉取以下3个镜像（镜像较大，不建议在启动时通过自动拉取，等待时间会比较长）
    ```
-   docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-community:2.1.1
-   docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-doc:1.1.0
+   docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-community:2.2.0
+   docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-doc:1.2.0
    docker pull registry.cn-hangzhou.aliyuncs.com/mdpublic/mingdaoyun-file:1.1.0
    ```
 
@@ -78,7 +78,7 @@
 1. 安装 chart 
 
 
-    **安装 mingdaoyun-doc**。默认以 NodePort 方式启动，端口为 32101
+    **安装 mingdaoyun-doc**
     ```
     helm install mingdaoyun-doc mingdaoyun-charts/mingdaoyun-doc
     ```
@@ -108,7 +108,6 @@
     ```
     replicaCount: 3
     serviceUrl: "http://$MASTER_NODE_IP:32100"
-    docUrl: "http://$MASTER_NODE_IP:32101"
     storageComponent:
       enabled: true
       mongodb:
