@@ -114,7 +114,7 @@
 
 1. 安装 chart 
 
-    **安装 mingdaoyun-doc**，默认以 NodePort 方式启动，端口为 32101
+    **安装 mingdaoyun-doc**
     ```
     helm install mingdaoyun-doc mingdaoyun-charts/mingdaoyun-doc
     ```
