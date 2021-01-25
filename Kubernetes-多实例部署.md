@@ -29,7 +29,7 @@
 
    可通过执行 `helm search repo mingdaoyun-charts` 命令查看源下相关 chart，如：
 
-   ![](https://user-images.githubusercontent.com/7261408/102315411-14757200-3faf-11eb-8937-bd3ba9a1d3b0.png)
+   ![](https://user-images.githubusercontent.com/7261408/105701885-f1db5f00-5f45-11eb-960a-fa3b4f0007a7.png)
 
 1. 在 Node 节点拉取以下3个镜像（镜像较大，不建议在启动时通过自动拉取，等待时间会比较长）
    ```
