@@ -1,1 +1,1 @@
-文档已迁移至：https://docs.pd.mingdao.com/
+文档中心：https://docs.pd.mingdao.com/
